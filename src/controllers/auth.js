@@ -191,10 +191,10 @@ export const showDashboard = (req, res) => {
 };
 
 // Router get/posts
-router.get('/', showRegistrationPage);
-router.post('/', registrationValidation, processRegistration);
+router.get('/register', showRegistrationPage);
+router.post('/register', registrationValidation, processRegistration);
 // TODO implement edit router pushes
-router.get('/', showLoginPage);
-router.post('/', loginValidation, processLogin);
+router.get('/login', showLoginPage);
+router.post('/login', loginValidation, processLogin);
 
 export default router;

@@ -19,8 +19,7 @@ router.get('/', homePage);
 // router.get('/investigations', investigationsPage)
 
 // Auth routes
-router.use('/register', authRoutes);
-router.use('/login', authRoutes);
+router.use('/', authRoutes);
 
 // Authentication-related routes at root level
 router.get('/logout', processLogout);

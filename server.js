@@ -6,7 +6,7 @@ import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
 import { startSessionCleanup } from './src/utils/session.js';
 import routes from './src/controllers/routes.js';
-// import { addLocalVariables } from './src/middleware/global.js';
+import { addVariables } from './src/middleware/global.js';
 
 // Server Config
 const __filename = fileURLToPath(import.meta.url);
@@ -47,7 +47,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
 // Global middleware
-// app.use(addLocalVariables);
+app.use(addVariables);
 
 // Routes
 app.use('/', routes);
