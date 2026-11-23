@@ -75,8 +75,9 @@ CREATE TABLE submissions (
     suspect_id INTEGER NOT NULL REFERENCES suspects(id),
     theory TEXT NOT NULL,
     reasoning TEXT NOT NULL,
-    review_status VARCHAR(20) DEFAULT 'pending',
-    reviewer_id INTEGER NOT NULL REFERENCES users(id),
+    review_status VARCHAR(20) DEFAULT 'pending'
+        CHECK (review_status IN ('pending', 'approved', 'revision_needed')),
+    reviewer_id INTEGER REFERENCES users(id),
     feedback TEXT,
     submitted_at TIMESTAMPTZ DEFAULT NOW(),
     reviewed_at TIMESTAMPTZ
