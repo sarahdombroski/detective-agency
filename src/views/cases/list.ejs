@@ -1,0 +1,38 @@
+<!-- List all cases, difficulty, and status -->
+
+<%- include('../partials/header') %>
+<main>
+  <h1>All Cases</h1>
+
+  <div class="cases-grid">
+    <% Object.values(cases).forEach(caseItem => { %>
+      <article class="case-card">
+
+        <div class="case-card-header">
+          <span class="case-label">CLASSIFIED CASE FILE</span>
+          <span class="difficulty">
+            <%= caseItem.difficulty %>
+          </span>
+        </div>
+
+        <h2><%= caseItem.title %></h2>
+
+        <p class="case-description">
+          <%= caseItem.description %>
+        </p>
+
+        <div class="case-card-footer">
+          <a href="/cases/<%= caseItem.id %>" class="case-button">
+            View Case →
+          </a>
+        </div>
+
+      </article>
+    <% }); %>
+  </div>
+
+  <a href="/cases/form" class="case-button">
+    Create Case →
+  </a>
+</main>
+<%- include('../partials/footer') %>

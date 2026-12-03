@@ -1,0 +1,132 @@
+<!-- Details from the list page, description, suspects, evidence, comments, allow accepting a case -->
+<%- include('../partials/header') %>
+<main class="case-page">
+  <div class="case-file">
+    <!-- CASE HEADER -->
+    <header class="case-hero">
+      <div class="case-card-header">
+        <span class="case-label">
+          ◈ CLASSIFIED CASE FILE #<%= caseInfo.id %>
+        </span>
+
+        <span class="difficulty">
+          <%= caseInfo.difficulty %> Difficulty
+        </span>
+      </div>
+
+      <h1><%= caseInfo.title %></h1>
+
+      <p class="case-description">
+        <%= caseInfo.description %>
+      </p>
+
+      <!-- Only show status to authorized users -->
+      <% if (canViewCaseStatus) { %>
+        <p class="case-status">
+          Case Status: <%= caseInfo.status %>
+        </p>
+      <% } %>
+
+      <div class="case-stats">
+        <div class="stat">
+          <span class="stat-label">SUSPECTS</span>
+          <strong><%= Object.values(suspects).length %></strong>
+        </div>
+
+        <div class="stat">
+          <span class="stat-label">EVIDENCE</span>
+          <strong><%= Object.values(evidence).length %></strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- SUSPECTS -->
+    <section class="case-section">
+      <div class="section-heading">
+        <span class="section-icon">♟</span>
+        <h2>Persons of Interest</h2>
+      </div>
+
+      <div class="suspects-grid">
+        <% Object.values(suspects).forEach(suspect => { %>
+          <article class="suspect-card">
+            <div class="suspect-header">
+              <h3><%= suspect.name %></h3>
+              <span class="suspect-tag">SUSPECT</span>
+            </div>
+
+            <p><%= suspect.description %></p>
+
+            <div class="suspect-detail">
+              <h4>ALIBI</h4>
+              <p><%= suspect.alibi %></p>
+            </div>
+
+            <div class="suspect-detail">
+              <h4>POSSIBLE MOTIVE</h4>
+              <p><%= suspect.motive %></p>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    </section>
+
+    <!-- EVIDENCE -->
+    <section class="case-section">
+      <div class="section-heading">
+        <span class="section-icon">⌕</span>
+        <h2>Evidence Locker</h2>
+      </div>
+
+      <div class="evidence-grid">
+        <% Object.values(evidence).forEach(e => { %>
+          <article class="evidence-card">
+            <div class="evidence-header">
+              <h3><%= e.title %></h3>
+
+              <span class="evidence-type">
+                <%= e.evidence_type %>
+              </span>
+            </div>
+
+            <p><%= e.description %></p>
+          </article>
+        <% }); %>
+      </div>
+    </section>
+
+    <!-- COMMENTS -->
+    <section class="case-section">
+      <div class="section-heading">
+        <span class="section-icon">✎</span>
+        <h2>Detective Notes</h2>
+      </div>
+
+      <div class="comments-list">
+        <% Object.values(comments).forEach(comment => { %>
+          <article class="comment-card">
+            <p><%= comment.body %></p>
+          </article>
+        <% }); %>
+      </div>
+    </section>
+
+    <!-- ACCEPT CASE -->
+    <% if (canAcceptCase) { %>
+      <section class="accept-section">
+        <h2>Ready to Take the Case?</h2>
+        <p>
+          Your investigation begins the moment
+          you accept this assignment.
+        </p>
+
+        <form method="POST" action="/cases/<%= caseInfo.id %>/accept">
+          <button type="submit" class="accept-button">
+            Accept Investigation →
+          </button>
+        </form>
+      </section>
+    <% } %>
+  </div>
+</main>
+<%- include('../partials/footer') %>

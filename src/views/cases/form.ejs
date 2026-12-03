@@ -1,0 +1,133 @@
+
+<%- include('../partials/header') %>
+
+<main class="create-case-page">
+  <h1>Create Case</h1>
+
+  <p>
+    Every great mystery begins with a case file.
+    Fill out the details below to open a new investigation.
+  </p>
+
+  <form method="POST" action="/cases/create" class="contact-form">
+
+    <!-- CASE INFORMATION -->
+    <fieldset>
+      <legend>Case Information</legend>
+
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          placeholder="The Mysterious Dragon"
+          minlength="2"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          rows="6"
+          minlength="10"
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty" name="difficulty" required>
+          <option value="">Select difficulty</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+    </fieldset>
+
+    <!-- SUSPECT INFORMATION -->
+    <fieldset>
+      <legend>Suspect Information</legend>
+
+      <div class="form-group">
+        <label for="suspectName">Suspect Name</label>
+        <input
+          type="text"
+          id="suspectName"
+          name="suspectName"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="suspectDescription">Description</label>
+        <textarea
+          id="suspectDescription"
+          name="suspectDescription"
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="suspectAlibi">Alibi</label>
+        <textarea
+          id="suspectAlibi"
+          name="suspectAlibi"
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="suspectMotive">Motive</label>
+        <textarea
+          id="suspectMotive"
+          name="suspectMotive"
+          required
+        ></textarea>
+      </div>
+    </fieldset>
+
+    <!-- EVIDENCE INFORMATION -->
+    <fieldset>
+      <legend>Evidence Information</legend>
+
+      <div class="form-group">
+        <label for="evidenceTitle">Evidence Title</label>
+        <input
+          type="text"
+          id="evidenceTitle"
+          name="evidenceTitle"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="evidenceDesc">Evidence Description</label>
+        <textarea
+          id="evidenceDesc"
+          name="evidenceDesc"
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="evidenceType">Evidence Type</label>
+        <select id="evidenceType" name="evidenceType" required>
+          <option value="">Select evidence type</option>
+          <option value="physical">Physical</option>
+          <option value="document">Document</option>
+          <option value="testimony">Testimony</option>
+          <option value="digital">Digital</option>
+        </select>
+      </div>
+    </fieldset>
+
+    <button type="submit">Create Case File →</button>
+  </form>
+</main>
+
+<%- include('../partials/footer') %>
