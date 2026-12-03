@@ -6,6 +6,7 @@
     <title><%= title %></title>
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/cases.css">
+    <link rel="stylesheet" href="/css/investigations.css">
     <% if (NODE_ENV.includes('dev')) { %>
       <script>
         // Get the current hostname and port from the browser
@@ -44,8 +45,12 @@
       </nav>
 
       <div class="header-actions">
-        <a href="/login" class="btn btn-outline">Log In</a>
-        <a href="/register" class="btn btn-gold">Join Agency</a>
+        <% if (user) { %>
+          <a href="/logout" class="btn btn-outline">Log Out</a>
+        <% } else { %>
+          <a href="/login" class="btn btn-outline">Log In</a>
+          <a href="/register" class="btn btn-gold">Join Agency</a>
+        <% } %>
       </div>
 
     </div>

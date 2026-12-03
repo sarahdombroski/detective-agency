@@ -1,0 +1,712 @@
+
+/* =====================================
+   INVESTIGATIONS PAGE
+   ===================================== */
+
+.investigations-page {
+  min-height: 100vh;
+  background: #171d29;
+  color: #f5efe2;
+  padding: 50px 20px;
+}
+
+.investigations-page > h1 {
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 12px;
+}
+
+.investigations-page > p {
+  text-align: center;
+  color: #c3cad6;
+  margin-bottom: 40px;
+}
+
+/* GRID */
+
+.investigations-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+}
+
+/* CARD */
+
+.investigation-card {
+  background: #252d3b;
+  border: 1px solid #455066;
+  border-radius: 12px;
+  padding: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.investigation-card:hover {
+  transform: translateY(-3px);
+  border-color: #d6b778;
+}
+
+.investigation-card h2 {
+  font-size: 1.4rem;
+  color: #f5efe2;
+  margin: 0;
+}
+
+/* HEADER */
+
+.investigation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.investigation-header .case-label {
+  color: #d6b778;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* STATUS BADGES */
+
+.investigation-status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-investigating {
+  background: #243f37;
+  color: #a9e3c3;
+}
+
+.status-under_review {
+  background: #463a27;
+  color: #f5d18b;
+}
+
+.status-revision_needed {
+  background: #493039;
+  color: #f0b2b2;
+}
+
+.status-solved {
+  background: #283e58;
+  color: #a9c9f5;
+}
+
+/* FOOTER */
+
+.investigation-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  border-top: 1px solid #455066;
+  padding-top: 18px;
+  margin-top: auto;
+}
+
+.investigation-difficulty {
+  color: #c3cad6;
+  font-size: 0.85rem;
+  text-transform: capitalize;
+}
+
+.investigation-button {
+  display: inline-block;
+  background: #d6b778;
+  color: #171d29;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.85rem;
+  padding: 10px 16px;
+  border-radius: 7px;
+  transition: background 0.2s;
+}
+
+.investigation-button:hover {
+  background: #f0d69b;
+}
+
+.investigation-button:focus-visible {
+  outline: 3px solid #f5efe2;
+  outline-offset: 3px;
+}
+
+.empty-investigations {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 40px 24px;
+  text-align: center;
+  background: #252d3b;
+  border: 1px dashed #8d7742;
+  border-radius: 12px;
+}
+
+.empty-investigations h2 {
+  color: #d6b778;
+}
+
+.empty-investigations p {
+  color: #c3cad6;
+  line-height: 1.7;
+  margin: 16px 0 24px;
+}
+
+/* ==========================================
+   INVESTIGATION REPORT FORM
+   ========================================== */
+
+.report-page {
+  min-height: 100vh;
+  background: #171d29;
+  color: #f5efe2;
+  padding: 50px 20px 80px;
+}
+
+.report-container {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+
+.report-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.report-header .case-label {
+  color: #d6b778;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.report-header h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 14px 0;
+}
+
+.report-header p {
+  color: #c3cad6;
+  line-height: 1.7;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* CASE SUMMARY */
+
+.report-case-summary {
+  background: #252d3b;
+  border: 1px solid #455066;
+  border-left: 4px solid #d6b778;
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 30px;
+}
+
+.report-case-summary h2 {
+  color: #f5efe2;
+  font-size: 1.5rem;
+  margin: 14px 0;
+}
+
+.report-case-summary p {
+  color: #c3cad6;
+  line-height: 1.7;
+}
+
+.report-back-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #d6b778;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.report-back-link:hover {
+  text-decoration: underline;
+}
+
+/* FORM */
+
+.report-form {
+  background: #252d3b;
+  border: 1px solid #455066;
+  border-radius: 14px;
+  padding: 36px;
+}
+
+.report-form fieldset {
+  border: 1px solid #455066;
+  border-radius: 10px;
+  padding: 28px;
+  margin: 0 0 30px;
+  min-width: 0;
+}
+
+.report-form legend {
+  color: #d6b778;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0 12px;
+}
+
+.field-description {
+  color: #c3cad6;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.report-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.report-form label {
+  color: #f5efe2;
+  font-weight: 600;
+}
+
+.report-form select,
+.report-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #171d29;
+  color: #f5efe2;
+  border: 1px solid #455066;
+  border-radius: 8px;
+  padding: 14px;
+  font: inherit;
+  line-height: 1.6;
+}
+
+.report-form textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.report-form textarea::placeholder {
+  color: #929eaf;
+}
+
+.report-form select:focus,
+.report-form textarea:focus {
+  outline: none;
+  border-color: #d6b778;
+  box-shadow: 0 0 0 3px rgba(214,183,120,0.15);
+}
+
+/* SUBMISSION AREA */
+
+.report-submit {
+  text-align: center;
+}
+
+.report-submit p {
+  color: #c3cad6;
+  font-size: 0.9rem;
+  margin-bottom: 22px;
+  line-height: 1.6;
+}
+
+.report-submit-button {
+  width: 100%;
+  padding: 16px 24px;
+  background: #d6b778;
+  color: #171d29;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.report-submit-button:hover {
+  background: #f0d69b;
+  transform: translateY(-2px);
+}
+
+.report-submit-button:focus-visible {
+  outline: 3px solid #f5efe2;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .report-page {
+    padding: 30px 14px;
+  }
+
+  .report-form {
+    padding: 20px;
+  }
+
+  .report-form fieldset {
+    padding: 18px;
+  }
+
+  .report-case-summary {
+    padding: 20px;
+  }
+}
+
+/* ==========================================
+   INVESTIGATION DETAILS PAGE
+   ========================================== */
+
+.investigation-detail-page {
+  min-height: 100vh;
+  background: #171d29;
+  color: #f5efe2;
+  padding: 50px 20px 80px;
+}
+
+.investigation-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+
+.investigation-hero {
+  margin-bottom: 42px;
+}
+
+.investigation-hero .case-label {
+  color: #d6b778;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.investigation-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.investigation-title-row h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 0;
+}
+
+.investigation-hero p {
+  color: #c3cad6;
+}
+
+.detail-link {
+  color: #d6b778;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.detail-link:hover {
+  text-decoration: underline;
+}
+
+/* SECTIONS */
+
+.detail-section {
+  margin-bottom: 42px;
+}
+
+.detail-section > h2 {
+  font-size: 1.5rem;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #455066;
+  padding-bottom: 14px;
+}
+
+/* PROGRESS */
+
+.progress-card {
+  background: #252d3b;
+  border: 1px solid #455066;
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #c3cad6;
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+}
+
+.progress-track {
+  background: #455066;
+  border-radius: 20px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: #d6b778;
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.progress-investigating {
+  width: 25%;
+}
+
+.progress-under_review {
+  width: 65%;
+}
+
+.progress-revision_needed {
+  width: 65%;
+  background: #e2a5a5;
+}
+
+.progress-solved {
+  width: 100%;
+  background: #a9e3c3;
+}
+
+.progress-message {
+  color: #c3cad6;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+/* ACTION */
+
+.investigation-action {
+  margin: 0 0 42px;
+}
+
+.detail-button {
+  display: inline-block;
+  background: #d6b778;
+  color: #171d29;
+  padding: 14px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.detail-button:hover {
+  background: #f0d69b;
+  transform: translateY(-2px);
+}
+
+.detail-button:focus-visible {
+  outline: 3px solid #f5efe2;
+  outline-offset: 3px;
+}
+
+/* SUBMISSIONS */
+
+.submission-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.submission-card {
+  background: #252d3b;
+  border: 1px solid #455066;
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.submission-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.submission-header h3 {
+  margin: 0;
+  color: #d6b778;
+  font-size: 1.2rem;
+}
+
+.submission-status {
+  background: #41404a;
+  color: #f5d18b;
+  border-radius: 20px;
+  padding: 6px 12px;
+  text-transform: capitalize;
+  font-size: 0.8rem;
+}
+
+.submission-date {
+  color: #929eaf;
+  font-size: 0.85rem;
+  margin: 12px 0 24px;
+}
+
+.submission-content h4 {
+  color: #d6b778;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 22px 0 8px;
+}
+
+.submission-content p {
+  color: #c3cad6;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+/* FEEDBACK */
+
+.feedback-box {
+  background: #171d29;
+  border-left: 3px solid #d6b778;
+  border-radius: 6px;
+  padding: 20px;
+  margin-top: 28px;
+}
+
+.feedback-box h4 {
+  color: #d6b778;
+  margin: 0 0 12px;
+}
+
+.feedback-box p {
+  color: #c3cad6;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.feedback-pending {
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* STATUS HISTORY TIMELINE */
+
+.history-timeline {
+  border-left: 2px solid #455066;
+  margin-left: 12px;
+  padding-left: 28px;
+}
+
+.history-item {
+  position: relative;
+  padding-bottom: 30px;
+}
+
+.history-item:last-child {
+  padding-bottom: 0;
+}
+
+.history-dot {
+  position: absolute;
+  left: -36px;
+  top: 5px;
+  width: 14px;
+  height: 14px;
+  background: #d6b778;
+  border: 3px solid #171d29;
+  border-radius: 50%;
+  box-sizing: content-box;
+}
+
+.history-content {
+  background: #252d3b;
+  border: 1px solid #455066;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.history-content h3 {
+  text-transform: capitalize;
+  color: #f5efe2;
+  margin: 0 0 10px;
+}
+
+.history-content p {
+  color: #c3cad6;
+  text-transform: capitalize;
+  margin-bottom: 10px;
+}
+
+.history-date {
+  color: #929eaf;
+  font-size: 0.85rem;
+}
+
+/* EMPTY STATES */
+
+.detail-empty {
+  background: #252d3b;
+  border: 1px dashed #8d7742;
+  border-radius: 10px;
+  padding: 30px;
+  text-align: center;
+}
+
+.detail-empty p {
+  color: #c3cad6;
+  margin: 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .investigation-detail-page {
+    padding: 30px 14px;
+  }
+
+  .progress-card,
+  .submission-card {
+    padding: 20px;
+  }
+
+  .progress-steps {
+    font-size: 0.7rem;
+  }
+
+  .detail-button {
+    display: block;
+    text-align: center;
+  }
+
+  .history-timeline {
+    padding-left: 20px;
+  }
+
+  .history-dot {
+    left: -28px;
+  }
+}

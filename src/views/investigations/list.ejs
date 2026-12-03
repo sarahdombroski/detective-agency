@@ -1,0 +1,57 @@
+<!-- List all of my investigations, and current status -->
+<%- include('../partials/header') %>
+<main class="investigations-page">
+  <h1>My Investigations</h1>
+  <p>Track your active and completed case files.</p>
+
+  <% if (investigations.length === 0) { %>
+    <div class="empty-investigations">
+      <h2>No Active Investigations</h2>
+
+      <p>
+        Your case files are empty, Detective.
+        Head to the case board to begin your first mystery!
+      </p>
+
+      <a href="/cases" class="investigation-button">
+        Browse Available Cases →
+      </a>
+    </div>
+  <% } else { %>
+
+    <div class="investigations-grid">
+
+      <% investigations.forEach(investigation => { %>
+        <article class="investigation-card">
+
+          <div class="investigation-header">
+            <span class="case-label">
+              CASE FILE #<%= investigation.case_id %>
+            </span>
+
+            <span class="investigation-status status-<%= investigation.status %>">
+              <%= investigation.status.replaceAll('_', ' ') %>
+            </span>
+          </div>
+
+          <h2><%= investigation.title %></h2>
+
+          <div class="investigation-footer">
+            <span class="investigation-difficulty">
+              <%= investigation.difficulty %> Difficulty
+            </span>
+
+            <a
+              href="/investigations/<%= investigation.id %>"
+              class="investigation-button"
+            >
+              View Investigation →
+            </a>
+          </div>
+
+        </article>
+      <% }); %>
+    </div>
+  <% } %>
+</main>
+<%- include('../partials/footer') %>

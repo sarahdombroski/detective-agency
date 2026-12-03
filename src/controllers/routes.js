@@ -3,7 +3,8 @@ import { homePage } from './index.js';
 import authRoutes from './auth.js';
 import { processLogout, showDashboard } from './auth.js';
 import { requireLogin } from '../middleware/auth.js';
-import caseRoutes from './case.js'
+import caseRoutes from './case.js';
+import investigationRoutes from './investigation.js';
 
 // Create a new router instance
 const router = Router();
@@ -14,6 +15,9 @@ router.get('/', homePage);
 
 // Case routes
 router.use('/cases', caseRoutes);
+
+// Investigation routes
+router.use('/investigations', investigationRoutes);
 
 // Auth routes
 router.use('/', authRoutes);

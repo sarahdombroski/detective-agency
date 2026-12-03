@@ -1,0 +1,126 @@
+<!-- choose suspect, explain reasoning, submit/revise a theory -->
+
+<%- include('../partials/header') %>
+<main class="report-page">
+  <div class="report-container">
+
+    <!-- PAGE HEADER -->
+    <header class="report-header">
+      <span class="case-label">OFFICIAL INVESTIGATION REPORT</span>
+
+      <h1>Submit Your Theory</h1>
+
+      <p>
+        Review the case details, identify your primary
+        suspect, and explain your theory to the
+        Senior Detective.
+      </p>
+    </header>
+
+    <!-- CASE SUMMARY -->
+    <section class="report-case-summary">
+      <span class="case-label">
+        CASE FILE #<%= caseInfo.id %>
+      </span>
+
+      <h2><%= caseInfo.title %></h2>
+      <p><%= caseInfo.description %></p>
+
+      <a href="/cases/<%= caseInfo.id %>" class="report-back-link">
+        Review Full Case File →
+      </a>
+    </section>
+
+    <!-- THEORY FORM -->
+    <form
+      method="POST"
+      action="/investigations/<%= investigation.id %>/report-form"
+      class="report-form"
+    >
+
+      <!-- SUSPECT SELECTION -->
+      <fieldset>
+        <legend>01 / Primary Suspect</legend>
+
+        <p class="field-description">
+          Who do you believe is responsible for this mystery?
+        </p>
+
+        <div class="form-group">
+          <label for="suspectId">Select a Suspect</label>
+
+          <select id="suspectId" name="suspectId" required>
+            <option value="">Choose your suspect...</option>
+
+            <% suspects.forEach(suspect => { %>
+              <option value="<%= suspect.id %>">
+                <%= suspect.name %>
+              </option>
+            <% }); %>
+          </select>
+        </div>
+      </fieldset>
+
+      <!-- THEORY -->
+      <fieldset>
+        <legend>02 / Your Theory</legend>
+
+        <p class="field-description">
+          Explain what you believe happened.
+          What events led to the mystery?
+        </p>
+
+        <div class="form-group">
+          <label for="theory">Investigation Theory</label>
+
+          <textarea
+            id="theory"
+            name="theory"
+            rows="6"
+            minlength="20"
+            placeholder="I believe the suspect..."
+            required
+          ></textarea>
+        </div>
+      </fieldset>
+
+      <!-- REASONING -->
+      <fieldset>
+        <legend>03 / Supporting Evidence</legend>
+
+        <p class="field-description">
+          What clues, evidence, or suspect statements
+          support your conclusion?
+        </p>
+
+        <div class="form-group">
+          <label for="reasoning">Your Reasoning</label>
+
+          <textarea
+            id="reasoning"
+            name="reasoning"
+            rows="6"
+            minlength="20"
+            placeholder="The evidence suggests..."
+            required
+          ></textarea>
+        </div>
+      </fieldset>
+
+      <!-- SUBMIT -->
+      <div class="report-submit">
+        <p>
+          Once submitted, your report will be sent
+          to a Senior Detective for review.
+        </p>
+
+        <button type="submit" class="report-submit-button">
+          Submit Investigation Report →
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</main>
+<%- include('../partials/footer') %>

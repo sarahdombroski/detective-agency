@@ -52,6 +52,10 @@ if ((process.env.NODE_ENV || '').includes('dev') && process.env.ENABLE_SQL_LOGGI
             }
         },
 
+        async connect() {
+            return pool.connect();
+        },
+
         async close() {
             await pool.end();
         }

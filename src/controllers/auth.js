@@ -147,7 +147,8 @@ const processLogin = async (req, res) => {
     }
     delete user.password;
     req.session.user = user;
-    return res.redirect('/dashboard');
+    // TODO: send to correct dashboard page instead of home
+    return res.redirect('/');
   } catch (error) {
     console.error('Error with processing login', error);
     return res.redirect('/login');
@@ -158,7 +159,6 @@ export const processLogout = (req, res) => {
   if (!req.session) {
     return res.redirect('/');
   }
-  // Call destroy() to remove this session from the store (PostgreSQL in our case)
   req.session.destroy((err) => {
     if (err) {
         console.error('Error destroying session:', err);
@@ -196,5 +196,7 @@ router.post('/register', registrationValidation, processRegistration);
 // TODO implement edit router pushes
 router.get('/login', showLoginPage);
 router.post('/login', loginValidation, processLogin);
+
+router.post('/logout', processLogout);
 
 export default router;

@@ -47,19 +47,19 @@ const displayCaseDetailPage = async (req, res) => {
 }
 
 const acceptCase = async (req, res) => {
+  const caseId = req.params.caseId;
+  const userId = req.session.user.id;
   try {
-    const caseId = req.params.id;
-    const userId = req.session.user.id;
-
     if (caseId <= 0) return res.status(400).send("Invalid Case Id");
   
     const investigation = await createInvestigation(userId, caseId);
+    if (!investigation) return res.status(409).send("This case may already be accepted or is not published.")
     return res.redirect(
-      `/investigations/${investigation.id}`
+      `/investigations/${investigation.id}/report-form`
     );
   } catch (error) {
     console.error(error);
-    res.redirect(`/${caseId}`);
+    res.redirect(`/cases/${caseId}`);
   }
 }
 

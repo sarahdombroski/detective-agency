@@ -15,7 +15,7 @@ const requireRole = (roleName) => {
             console.error('error', 'You must be logged in to access this page.');
             return res.redirect('/login');
         }
-        if (req.session.user.roleName !== roleName) {
+        if (req.session.user.role !== roleName) {
             console.error('error', 'You do not have permission to access this page.');
             return res.redirect('/');
         }

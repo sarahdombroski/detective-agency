@@ -1,0 +1,195 @@
+<!-- investigation progress, previous submissions, feedback, status history -->
+
+<%- include('../partials/header') %>
+<main class="investigation-detail-page">
+  <div class="investigation-container">
+    <!-- HEADER -->
+    <header class="investigation-hero">
+      <span class="case-label">
+        PERSONAL INVESTIGATION FILE #<%= investigation.id %>
+      </span>
+
+      <div class="investigation-title-row">
+        <h1><%= investigation.title %></h1>
+
+        <span class="investigation-status status-<%= investigation.status %>">
+          <%= investigation.status.replaceAll('_', ' ') %>
+        </span>
+      </div>
+
+      <p>
+        Investigation started:
+        <%= new Date(investigation.started_at).toLocaleDateString() %>
+      </p>
+
+      <a href="/cases/<%= investigation.case_id %>"
+         class="detail-link">
+        View Original Case File →
+      </a>
+    </header>
+
+    <!-- INVESTIGATION PROGRESS -->
+    <section class="detail-section">
+      <h2>Investigation Progress</h2>
+
+      <div class="progress-card">
+        <div class="progress-steps">
+          <span>Investigating</span>
+          <span>Under Review</span>
+          <span>Solved</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill
+            progress-<%= investigation.status %>">
+          </div>
+        </div>
+
+        <p class="progress-message">
+          <% if (investigation.status === 'investigating') { %>
+            Your investigation is underway.
+            Submit your theory when you're ready.
+
+          <% } else if (investigation.status === 'under_review') { %>
+            Your report has been submitted and is
+            awaiting review by a Senior Detective.
+
+          <% } else if (investigation.status === 'revision_needed') { %>
+            Your Senior Detective has requested revisions.
+            Review their feedback and submit a new theory.
+
+          <% } else if (investigation.status === 'solved') { %>
+            Congratulations, Detective!
+            Your investigation has been solved.
+          <% } %>
+        </p>
+      </div>
+    </section>
+
+    <!-- ACTION BUTTON -->
+    <% if (
+      investigation.status === 'investigating' ||
+      investigation.status === 'revision_needed'
+    ) { %>
+      <div class="investigation-action">
+        <a
+          href="/investigations/<%= investigation.id %>/report-form"
+          class="detail-button"
+        >
+          <%= investigation.status === 'revision_needed'
+            ? 'Revise Your Theory →'
+            : 'Submit Your Theory →' %>
+        </a>
+      </div>
+    <% } %>
+
+    <!-- SUBMISSIONS -->
+    <section class="detail-section">
+      <h2>Submitted Reports</h2>
+
+      <% if (submissions.length === 0) { %>
+        <div class="detail-empty">
+          <p>
+            No reports submitted yet.
+            Your first theory is waiting to be written!
+          </p>
+        </div>
+      <% } else { %>
+
+        <div class="submission-list">
+          <% submissions.forEach((submission, index) => { %>
+            <article class="submission-card">
+
+              <div class="submission-header">
+                <h3>
+                  Report #<%= submissions.length - index %>
+                </h3>
+
+                <span class="submission-status">
+                  <%= (submission.review_state || 'pending')
+                    .replaceAll('_', ' ') %>
+                </span>
+              </div>
+
+              <p class="submission-date">
+                Submitted:
+                <%= new Date(submission.created_at)
+                    .toLocaleDateString() %>
+              </p>
+
+              <div class="submission-content">
+                <h4>Selected Suspect</h4>
+                <p>
+                  <%= submission.suspect_name ||
+                      `Suspect #${submission.suspect_id}` %>
+                </p>
+
+                <h4>Investigation Theory</h4>
+                <p><%= submission.theory %></p>
+
+                <h4>Supporting Reasoning</h4>
+                <p><%= submission.reasoning %></p>
+              </div>
+
+              <!-- FEEDBACK -->
+              <div class="feedback-box">
+                <h4>Senior Detective Feedback</h4>
+
+                <% if (submission.reviewer_feedback) { %>
+                  <p><%= submission.reviewer_feedback %></p>
+                <% } else { %>
+                  <p class="feedback-pending">
+                    Awaiting senior detective review.
+                  </p>
+                <% } %>
+              </div>
+
+            </article>
+          <% }); %>
+        </div>
+
+      <% } %>
+    </section>
+
+    <!-- STATUS HISTORY -->
+    <section class="detail-section">
+      <h2>Investigation History</h2>
+
+      <% if (history.length === 0) { %>
+        <div class="detail-empty">
+          <p>No status changes recorded yet.</p>
+        </div>
+      <% } else { %>
+
+        <div class="history-timeline">
+          <% history.forEach(entry => { %>
+            <div class="history-item">
+              <div class="history-dot"></div>
+
+              <div class="history-content">
+                <h3>
+                  <%= entry.to_status.replaceAll('_', ' ') %>
+                </h3>
+
+                <% if (entry.from_status) { %>
+                  <p>
+                    Previous status:
+                    <%= entry.from_status.replaceAll('_', ' ') %>
+                  </p>
+                <% } %>
+
+                <span class="history-date">
+                  <%= new Date(entry.changed_at)
+                      .toLocaleString() %>
+                </span>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+
+      <% } %>
+    </section>
+
+  </div>
+</main>
+<%- include('../partials/footer') %>
