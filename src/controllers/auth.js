@@ -41,7 +41,8 @@ const processRegistration = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
     await saveUser(name, email, hashedPassword);
     console.log('User registered successfully');
-    return res.redirect('/login')
+    req.session.user = user;
+    return res.redirect('/dashboard');
   } catch (error) {
     console.error('Error registering user:', error);
     res.redirect('/register');
@@ -147,8 +148,7 @@ const processLogin = async (req, res) => {
     }
     delete user.password;
     req.session.user = user;
-    // TODO: send to correct dashboard page instead of home
-    return res.redirect('/');
+    return res.redirect('/dashboard');
   } catch (error) {
     console.error('Error with processing login', error);
     return res.redirect('/login');

@@ -1,0 +1,161 @@
+<%- include('../partials/header') %>
+
+<main class="agency-dashboard">
+  <div class="dashboard-container">
+
+    <!-- WELCOME -->
+    <header class="dashboard-hero">
+      <p class="dashboard-eyebrow">
+        MIDNIGHT DETECTIVE AGENCY · DIRECTOR'S OFFICE
+      </p>
+
+      <h1>
+        Agency <span>Command Center.</span>
+      </h1>
+
+      <p class="dashboard-description">
+        Welcome back, Director.
+        The agency depends on your leadership.
+        Manage case files, oversee personnel,
+        and keep the mysteries coming.
+      </p>
+
+      <div class="dashboard-hero-actions">
+        <a href="/admin/cases"
+           class="dashboard-btn dashboard-btn-gold">
+          Manage Case Files →
+        </a>
+
+        <a href="/admin/users"
+           class="dashboard-btn dashboard-btn-outline">
+          Agency Personnel
+        </a>
+      </div>
+    </header>
+
+    <!-- DIRECTOR FEATURE -->
+    <section class="dashboard-section">
+      <div class="dashboard-feature">
+        <div class="dashboard-feature-content">
+          <span class="dashboard-eyebrow">
+            FROM THE DIRECTOR'S OFFICE
+          </span>
+
+          <h2>The Agency Is in Your Hands.</h2>
+
+          <p>
+            Every mystery begins with a carefully
+            constructed case file. Create new
+            investigations, maintain the agency's
+            archives, and prepare your detectives
+            for their next assignment.
+          </p>
+
+          <a href="/cases/form"
+             class="dashboard-btn dashboard-btn-gold">
+            Create New Mystery →
+          </a>
+        </div>
+
+        <div class="dashboard-feature-symbol">
+          ◈
+        </div>
+      </div>
+    </section>
+
+    <!-- MANAGEMENT TOOLS -->
+    <section class="dashboard-section">
+      <div class="dashboard-section-heading">
+        <p class="dashboard-eyebrow">AGENCY OPERATIONS</p>
+        <h2>Director's Resources</h2>
+      </div>
+
+      <div class="dashboard-grid">
+
+        <a href="/admin/cases" class="dashboard-action-card">
+          <span class="dashboard-card-icon">▤</span>
+          <span class="dashboard-card-number">01</span>
+
+          <h3>Manage Case Files</h3>
+
+          <p>
+            Edit existing cases, manage publication
+            status, and maintain suspects and evidence.
+          </p>
+
+          <span class="dashboard-card-link">
+            Manage Cases →
+          </span>
+        </a>
+
+        <a href="/admin/users" class="dashboard-action-card">
+          <span class="dashboard-card-icon">♟</span>
+          <span class="dashboard-card-number">02</span>
+
+          <h3>Agency Personnel</h3>
+
+          <p>
+            View registered detectives,
+            manage their roles, and oversee
+            agency permissions.
+          </p>
+
+          <span class="dashboard-card-link">
+            Manage Personnel →
+          </span>
+        </a>
+
+        <a href="/cases/form" class="dashboard-action-card">
+          <span class="dashboard-card-icon">✎</span>
+          <span class="dashboard-card-number">03</span>
+
+          <h3>Create New Case</h3>
+
+          <p>
+            Write a new mystery and prepare
+            suspects and evidence for investigation.
+          </p>
+
+          <span class="dashboard-card-link">
+            Create Case →
+          </span>
+        </a>
+
+        <a href="/cases" class="dashboard-action-card">
+          <span class="dashboard-card-icon">⌕</span>
+          <span class="dashboard-card-number">04</span>
+
+          <h3>Public Case Archives</h3>
+
+          <p>
+            See the published case files
+            available to rookie detectives.
+          </p>
+
+          <span class="dashboard-card-link">
+            Browse Archives →
+          </span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- DIRECTOR MESSAGE -->
+    <section class="dashboard-message">
+      <span class="dashboard-eyebrow">
+        THE DIRECTOR'S RESPONSIBILITY
+      </span>
+
+      <blockquote>
+        "Behind every solved mystery
+        is an agency that never stopped
+        searching for the truth."
+      </blockquote>
+
+      <p>— Midnight Detective Agency</p>
+    </section>
+
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

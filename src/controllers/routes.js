@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { homePage } from './index.js';
+import { displayDashboard, homePage } from './index.js';
 import authRoutes from './auth.js';
 import { processLogout, showDashboard } from './auth.js';
 import { requireLogin } from '../middleware/auth.js';
@@ -13,6 +13,7 @@ const router = Router();
 
 // Home and basic pages
 router.get('/', homePage);
+router.get('/dashboard', requireLogin, displayDashboard);
 
 // Case routes
 router.use('/cases', caseRoutes);
