@@ -1,0 +1,174 @@
+<!-- read theory, give feedback, approve or request revisions. Also show the correct answer to reference back to -->
+
+<%- include('../partials/header') %>
+
+<main class="review-detail-page">
+  <div class="review-detail-container">
+
+    <!-- PAGE HEADER -->
+    <header class="review-detail-header">
+      <span class="review-detail-label">
+        SENIOR DETECTIVE DIVISION · REPORT #<%= submission.id %>
+      </span>
+
+      <div class="review-detail-title">
+        <h1>Review Investigation</h1>
+
+        <span class="review-detail-status">
+          <%= submission.review_status.replaceAll('_', ' ') %>
+        </span>
+      </div>
+
+      <a href="/reviews" class="review-back-link">
+        ← Back to Review Queue
+      </a>
+    </header>
+
+    <!-- CASE INFORMATION -->
+    <section class="review-detail-section">
+      <div class="review-case-summary">
+        <span class="review-detail-label">
+          CASE FILE #<%= submission.case_id %>
+        </span>
+
+        <h2><%= submission.case_title %></h2>
+
+        <p><%= submission.case_description %></p>
+
+        <div class="review-case-meta">
+          <span>
+            Detective:
+            <strong><%= submission.detective_username %></strong>
+          </span>
+
+          <span>
+            Submitted:
+            <%= new Date(submission.submitted_at)
+                .toLocaleDateString() %>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOKIE'S REPORT -->
+    <section class="review-detail-section">
+      <h2>Detective's Submitted Report</h2>
+
+      <div class="review-report-card">
+
+        <div class="review-report-suspect">
+          <span>PRIMARY SUSPECT</span>
+          <strong><%= submission.suspect_name %></strong>
+        </div>
+
+        <div class="review-report-content">
+          <h3>Investigation Theory</h3>
+          <p><%= submission.theory %></p>
+        </div>
+
+        <div class="review-report-content">
+          <h3>Supporting Reasoning</h3>
+          <p><%= submission.reasoning %></p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- OFFICIAL SOLUTION -->
+    <section class="review-detail-section">
+      <h2>Official Case Solution</h2>
+
+      <div class="official-solution">
+
+        <div class="solution-heading">
+          <span>CONFIDENTIAL — AUTHORIZED PERSONNEL ONLY</span>
+        </div>
+
+        <% if (caseAnswer) { %>
+          <div class="solution-content">
+            <h3>Correct Suspect</h3>
+            <p class="correct-suspect">
+              <%= caseAnswer.correct_suspect_name %>
+            </p>
+
+            <h3>Official Explanation</h3>
+            <p><%= caseAnswer.explanation %></p>
+          </div>
+        <% } else { %>
+          <p>No official solution has been recorded.</p>
+        <% } %>
+
+      </div>
+    </section>
+
+    <!-- REVIEW FORM -->
+    <section class="review-detail-section">
+      <h2>Senior Detective Evaluation</h2>
+
+      <% if (submission.review_status === 'pending') { %>
+
+        <form
+          method="POST"
+          action="/reviews/<%= submission.id %>/submit"
+          class="review-evaluation-form"
+        >
+
+          <div class="review-form-group">
+            <label for="feedback">
+              Reviewer Feedback
+            </label>
+
+            <textarea
+              id="feedback"
+              name="feedback"
+              rows="6"
+              minlength="10"
+              placeholder="Explain your decision and provide feedback..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="review-decision-buttons">
+            <button
+              type="submit"
+              name="decision"
+              value="approved"
+              class="approve-button"
+            >
+              ✓ Approve Report
+            </button>
+
+            <button
+              type="submit"
+              name="decision"
+              value="revision_needed"
+              class="revision-button"
+            >
+              ↻ Request Revision
+            </button>
+          </div>
+
+        </form>
+
+      <% } else { %>
+
+        <div class="review-completed">
+          <h3>Review Completed</h3>
+
+          <p>
+            Decision:
+            <%= submission.review_status.replaceAll('_', ' ') %>
+          </p>
+
+          <% if (submission.feedback) { %>
+            <h4>Reviewer Feedback</h4>
+            <p><%= submission.feedback %></p>
+          <% } %>
+        </div>
+
+      <% } %>
+    </section>
+
+  </div>
+</main>
+<%- include('../partials/footer') %>

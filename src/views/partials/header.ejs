@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/cases.css">
     <link rel="stylesheet" href="/css/investigations.css">
+    <link rel="stylesheet" href="/css/reviews.css">
     <% if (NODE_ENV.includes('dev')) { %>
       <script>
         // Get the current hostname and port from the browser
@@ -40,7 +41,11 @@
         <ul>
           <li><a href="/">Home</a></li>
           <li><a href="/cases">Case Files</a></li>
+          <% if (role === 'rookie') { %>
           <li><a href="/investigations">My Investigations</a></li>
+          <% } else if (role === 'senior') { %>
+          <li><a href="/reviews">Review Reports</a></li>
+          <% } %>
         </ul>
       </nav>
 

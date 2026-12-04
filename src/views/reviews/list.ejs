@@ -1,0 +1,118 @@
+<!-- review queue, submitted reports awaiting review -->
+
+<%- include('../partials/header') %>
+<main class="reviews-page">
+  <div class="reviews-container">
+
+    <!-- PAGE HEADER -->
+    <header class="reviews-page-header">
+      <div>
+        <span class="reviews-label">
+          SENIOR DETECTIVE DIVISION
+        </span>
+
+        <h1>Pending Reviews</h1>
+
+        <p>
+          Review investigation reports submitted by
+          rookie detectives and determine their next steps.
+        </p>
+      </div>
+
+      <!-- PENDING COUNT -->
+      <div class="reviews-count">
+        <strong><%= reviews.length %></strong>
+        <span>PENDING REPORTS</span>
+      </div>
+    </header>
+
+    <!-- REVIEW LIST -->
+    <% if (reviews.length === 0) { %>
+
+      <div class="reviews-empty">
+        <span class="empty-icon">✓</span>
+
+        <h2>All Caught Up, Detective!</h2>
+
+        <p>
+          There are no investigation reports awaiting
+          review. The agency is running smoothly!
+        </p>
+      </div>
+
+    <% } else { %>
+
+      <div class="reviews-grid">
+
+        <% reviews.forEach(review => { %>
+
+          <article class="review-card">
+
+            <!-- CARD HEADER -->
+            <div class="review-card-header">
+              <span class="review-file-label">
+                REPORT #<%= review.id %>
+              </span>
+
+              <span class="review-status">
+                Pending Review
+              </span>
+            </div>
+
+            <!-- CASE TITLE -->
+            <h2><%= review.case_title %></h2>
+
+            <!-- REPORT INFORMATION -->
+            <div class="review-info">
+
+              <div class="review-info-item">
+                <span class="review-info-label">
+                  SUBMITTED BY
+                </span>
+
+                <span class="review-info-value">
+                  <%= review.username %>
+                </span>
+              </div>
+
+              <div class="review-info-item">
+                <span class="review-info-label">
+                  PRIMARY SUSPECT
+                </span>
+
+                <span class="review-info-value">
+                  <%= review.suspect_name %>
+                </span>
+              </div>
+
+            </div>
+
+            <!-- CARD FOOTER -->
+            <div class="review-card-footer">
+
+              <span class="review-date">
+                Submitted:
+                <%= new Date(review.submitted_at)
+                    .toLocaleDateString() %>
+              </span>
+
+              <a
+                href="/reviews/<%= review.id %>"
+                class="review-button"
+              >
+                Review Report →
+              </a>
+
+            </div>
+
+          </article>
+
+        <% }); %>
+
+      </div>
+
+    <% } %>
+
+  </div>
+</main>
+<%- include('../partials/footer') %>

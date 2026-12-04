@@ -111,3 +111,15 @@ export const publishCase = async (id) => {
   const result = await db.query(query, [id]);
   return result.rows[0];
 }
+
+export const getCaseAnswer = async (id) => {
+  const query = `
+  SELECT cs.*, su.name AS correct_suspect_name
+  FROM case_solutions cs
+  JOIN suspects su
+    ON cs.correct_suspect_id = su.id
+  WHERE cs.case_id = $1
+  `;
+  const result = await db.query(query, [id]);
+  return result.rows[0] || null;
+}

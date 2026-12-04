@@ -106,14 +106,14 @@
                 </h3>
 
                 <span class="submission-status">
-                  <%= (submission.review_state || 'pending')
+                  <%= (submission.review_status || 'pending')
                     .replaceAll('_', ' ') %>
                 </span>
               </div>
 
               <p class="submission-date">
                 Submitted:
-                <%= new Date(submission.created_at)
+                <%= new Date(submission.submitted_at)
                     .toLocaleDateString() %>
               </p>
 
@@ -135,8 +135,8 @@
               <div class="feedback-box">
                 <h4>Senior Detective Feedback</h4>
 
-                <% if (submission.reviewer_feedback) { %>
-                  <p><%= submission.reviewer_feedback %></p>
+                <% if (submission.feedback) { %>
+                  <p><%= submission.feedback %></p>
                 <% } else { %>
                   <p class="feedback-pending">
                     Awaiting senior detective review.

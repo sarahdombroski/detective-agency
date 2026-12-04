@@ -77,9 +77,19 @@ export const createSubmission = async (
 
 export const getSubmissionById = async (id) => {
   const query = `
-    SELECT *
-    FROM submissions
-    WHERE id = $1
+    SELECT s.*, i.case_id, i.user_id, i.status AS investigation_status, 
+            c.title AS case_title, c.description AS case_description,
+            su.name AS suspect_name, u.username AS detective_username
+    FROM submissions s
+    JOIN investigations i
+      ON s.investigation_id = i.id
+    JOIN cases C
+      ON i.case_id = c.id
+    JOIN suspects su
+      ON s.suspect_id = su.id
+    JOIN users u
+      ON i.user_id = u.id
+    WHERE s.id = $1
   `;
 
   const result = await db.query(query, [id]);
@@ -196,12 +206,12 @@ export const reviewSubmission = async (
 
     await client.query(
       `UPDATE investigations
-       SET status = $1,
+       SET status = $1::varchar,
            completed_at = CASE
-             WHEN $1 = 'solved' THEN NOW()
+             WHEN $1::varchar = 'solved' THEN NOW()
              ELSE NULL
            END
-       WHERE id = $2`,
+       WHERE id = $2::integer`,
       [newStatus, submission.investigation_id]
     );
 
