@@ -1,0 +1,216 @@
+<!-- create or edit case title, difficulty, description -->
+<!-- create/edit/delete suspects and evidence -->
+<%- include('../partials/header') %>
+
+<main class="admin-content-page">
+  <div class="admin-content-container">
+
+    <!-- PAGE HEADER -->
+    <header class="admin-content-header">
+      <div>
+        <span class="admin-content-label">
+          AGENCY DIRECTOR · CASE MANAGEMENT
+        </span>
+
+        <h1>Manage Case File</h1>
+
+        <p>
+          CASE #<%= caseInfo.id %> · <%= caseInfo.title %>
+        </p>
+      </div>
+
+      <span class="admin-case-status status-<%= caseInfo.status %>">
+        <%= caseInfo.status %>
+      </span>
+    </header>
+
+    <a href="/admin/cases" class="admin-back-link">
+      ← Back to All Cases
+    </a>
+
+    <!-- GENERAL CASE INFORMATION -->
+    <section class="admin-content-section">
+      <h2>General Information</h2>
+
+      <form
+        method="POST"
+        action="/admin/cases/<%= caseInfo.id %>/save"
+        class="admin-content-form"
+      >
+
+        <div class="admin-form-group">
+          <label for="title">Case Title</label>
+
+          <input
+            type="text"
+            id="title"
+            name="title"
+            value="<%= caseInfo.title %>"
+            minlength="2"
+            required
+          >
+        </div>
+
+        <div class="admin-form-group">
+          <label for="description">Description</label>
+
+          <textarea
+            id="description"
+            name="description"
+            rows="6"
+            minlength="10"
+            required
+          ><%= caseInfo.description %></textarea>
+        </div>
+
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label for="difficulty">Difficulty</label>
+
+            <select id="difficulty" name="difficulty" required>
+              <% ['easy', 'medium', 'hard'].forEach(level => { %>
+                <option
+                  value="<%= level %>"
+                  <%= caseInfo.difficulty === level ? 'selected' : '' %>
+                >
+                  <%= level.charAt(0).toUpperCase() + level.slice(1) %>
+                </option>
+              <% }); %>
+            </select>
+          </div>
+
+          <div class="admin-form-group">
+            <label for="status">Publication Status</label>
+
+            <select id="status" name="status" required>
+              <% ['draft', 'published', 'archived'].forEach(status => { %>
+                <option
+                  value="<%= status %>"
+                  <%= caseInfo.status === status ? 'selected' : '' %>
+                >
+                  <%= status.charAt(0).toUpperCase() + status.slice(1) %>
+                </option>
+              <% }); %>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-form-actions">
+          <button type="submit" class="admin-save-button">
+            Save Case Changes →
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- SUSPECTS -->
+    <section class="admin-content-section">
+      <div class="admin-section-heading">
+        <h2>Persons of Interest</h2>
+
+        <span class="admin-section-count">
+          <%= suspects.length %> Suspects
+        </span>
+      </div>
+
+      <% if (suspects.length === 0) { %>
+        <div class="admin-content-empty">
+          No suspects have been added to this case yet.
+        </div>
+      <% } else { %>
+
+        <div class="admin-content-grid">
+          <% suspects.forEach(suspect => { %>
+            <article class="admin-content-card">
+              <span class="admin-item-label">SUSPECT FILE</span>
+
+              <h3><%= suspect.name %></h3>
+
+              <p><%= suspect.description %></p>
+
+              <div class="admin-item-actions">
+                <a href="/admin/cases/<%= caseInfo.id %>/suspects/<%= suspect.id %>/edit">
+                  Edit
+                </a>
+
+                <form
+                  method="POST"
+                  action="/admin/cases/<%= caseInfo.id %>/suspects/<%= suspect.id %>/delete"
+                  onsubmit="return confirm('Delete this suspect?');"
+                >
+                  <button type="submit">Delete</button>
+                </form>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+
+      <% } %>
+
+      <a
+        href="/admin/cases/<%= caseInfo.id %>/suspects/new"
+        class="admin-add-button"
+      >
+        + Add Suspect
+      </a>
+    </section>
+
+    <!-- EVIDENCE -->
+    <section class="admin-content-section">
+      <div class="admin-section-heading">
+        <h2>Evidence Locker</h2>
+
+        <span class="admin-section-count">
+          <%= evidence.length %> Evidence Items
+        </span>
+      </div>
+
+      <% if (evidence.length === 0) { %>
+        <div class="admin-content-empty">
+          No evidence has been added to this case yet.
+        </div>
+      <% } else { %>
+
+        <div class="admin-content-grid">
+          <% evidence.forEach(item => { %>
+            <article class="admin-content-card">
+              <span class="admin-item-label">
+                <%= item.evidence_type %>
+              </span>
+
+              <h3><%= item.title %></h3>
+
+              <p><%= item.description %></p>
+
+              <div class="admin-item-actions">
+                <a href="/admin/cases/<%= caseInfo.id %>/evidence/<%= item.id %>/edit">
+                  Edit
+                </a>
+
+                <form
+                  method="POST"
+                  action="/admin/cases/<%= caseInfo.id %>/evidence/<%= item.id %>/delete"
+                  onsubmit="return confirm('Delete this evidence?');"
+                >
+                  <button type="submit">Delete</button>
+                </form>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+
+      <% } %>
+
+      <a
+        href="/admin/cases/<%= caseInfo.id %>/evidence/new"
+        class="admin-add-button"
+      >
+        + Add Evidence
+      </a>
+    </section>
+
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

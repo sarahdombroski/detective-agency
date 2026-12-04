@@ -1,0 +1,111 @@
+
+<%- include('../partials/header') %>
+
+<main class="admin-evidence-page">
+  <div class="admin-evidence-container">
+
+    <header class="admin-evidence-header">
+      <span class="admin-content-label">
+        AGENCY DIRECTOR · EVIDENCE LOCKER
+      </span>
+
+      <h1>
+        <%= isEditing ? "Edit Evidence" : "Add New Evidence" %>
+      </h1>
+
+      <p>
+        Case: <%= caseInfo.title %>
+      </p>
+    </header>
+
+    <a
+      href="/admin/cases/<%= caseInfo.id %>"
+      class="admin-back-link"
+    >
+      ← Back to Case Management
+    </a>
+
+    <form
+      method="POST"
+      action="<%= isEditing
+        ? `/admin/cases/${caseInfo.id}/evidence/${evidenceItem.id}/edit`
+        : `/admin/cases/${caseInfo.id}/evidence/new` %>"
+      class="admin-evidence-form"
+    >
+
+      <!-- EVIDENCE TITLE -->
+      <div class="admin-form-group">
+        <label for="title">Evidence Title</label>
+
+        <input
+          type="text"
+          id="title"
+          name="title"
+          value="<%= evidenceItem?.title ?? '' %>"
+          placeholder="The Broken Pocket Watch"
+          required
+        >
+      </div>
+
+      <!-- EVIDENCE TYPE -->
+      <div class="admin-form-group">
+        <label for="evidenceType">Evidence Type</label>
+
+        <select
+          id="evidenceType"
+          name="evidenceType"
+          required
+        >
+          <option value="">Select evidence type...</option>
+
+          <% const evidenceTypes = [
+            "physical", "document", "testimony", "digital"
+          ]; %>
+
+          <% evidenceTypes.forEach(type => { %>
+            <option
+              value="<%= type %>"
+              <%= evidenceItem?.evidence_type === type
+                ? "selected"
+                : "" %>
+            >
+              <%= type.charAt(0).toUpperCase() + type.slice(1) %>
+            </option>
+          <% }); %>
+        </select>
+      </div>
+
+      <!-- DESCRIPTION -->
+      <div class="admin-form-group">
+        <label for="description">Evidence Description</label>
+
+        <textarea
+          id="description"
+          name="description"
+          rows="6"
+          placeholder="Describe the evidence and its significance..."
+          required
+        ><%= evidenceItem?.description ?? '' %></textarea>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="admin-evidence-actions">
+        <a
+          href="/admin/cases/<%= caseInfo.id %>"
+          class="admin-cancel-button"
+        >
+          Cancel
+        </a>
+
+        <button type="submit" class="admin-save-button">
+          <%= isEditing
+            ? "Save Evidence Changes"
+            : "Add Evidence" %>
+        </button>
+      </div>
+
+    </form>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

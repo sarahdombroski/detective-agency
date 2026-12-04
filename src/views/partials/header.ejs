@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/css/cases.css">
     <link rel="stylesheet" href="/css/investigations.css">
     <link rel="stylesheet" href="/css/reviews.css">
+    <link rel="stylesheet" href="/css/admin.css">
     <% if (NODE_ENV.includes('dev')) { %>
       <script>
         // Get the current hostname and port from the browser
@@ -45,6 +46,9 @@
           <li><a href="/investigations">My Investigations</a></li>
           <% } else if (role === 'senior') { %>
           <li><a href="/reviews">Review Reports</a></li>
+          <% } else if (role === 'admin') { %>
+          <li><a href="/admin/cases">Manage Cases</a></li>
+          <li><a href="/admin/users">Manage Users</a></li>
           <% } %>
         </ul>
       </nav>

@@ -6,6 +6,7 @@ import { requireLogin } from '../middleware/auth.js';
 import caseRoutes from './case.js';
 import investigationRoutes from './investigation.js';
 import reviewRoutes from './review.js';
+import adminRoutes from './admin.js';
 
 // Create a new router instance
 const router = Router();
@@ -21,6 +22,9 @@ router.use('/investigations', investigationRoutes);
 
 // Review routes
 router.use('/reviews', reviewRoutes)
+
+// Admin routes
+router.use('/admin', adminRoutes);
 
 // Auth routes
 router.use('/', authRoutes);

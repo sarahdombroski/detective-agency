@@ -1,0 +1,103 @@
+
+<%- include('../partials/header') %>
+
+<main class="admin-suspect-page">
+  <div class="admin-suspect-container">
+
+    <header class="admin-suspect-header">
+      <span class="admin-content-label">
+        AGENCY DIRECTOR · PERSONNEL FILE
+      </span>
+
+      <h1>
+        <%= isEditing ? "Edit Suspect" : "Add New Suspect" %>
+      </h1>
+
+      <p>
+        Case: <%= caseInfo.title %>
+      </p>
+    </header>
+
+    <a
+      href="/admin/cases/<%= caseInfo.id %>"
+      class="admin-back-link"
+    >
+      ← Back to Case Management
+    </a>
+
+    <form
+      method="POST"
+      action="<%= isEditing
+        ? `/admin/cases/${caseInfo.id}/suspects/${suspect.id}/edit`
+        : `/admin/cases/${caseInfo.id}/suspects/new` %>"
+      class="admin-suspect-form"
+    >
+
+      <div class="admin-form-group">
+        <label for="name">Suspect Name</label>
+
+        <input
+          type="text"
+          id="name"
+          name="name"
+          value="<%= suspect?.name ?? '' %>"
+          placeholder="Arthur Blackwood"
+          required
+        >
+      </div>
+
+      <div class="admin-form-group">
+        <label for="description">Description</label>
+
+        <textarea
+          id="description"
+          name="description"
+          rows="5"
+          placeholder="Describe this person of interest..."
+          required
+        ><%= suspect?.description ?? '' %></textarea>
+      </div>
+
+      <div class="admin-form-group">
+        <label for="alibi">Alibi</label>
+
+        <textarea
+          id="alibi"
+          name="alibi"
+          rows="4"
+          placeholder="Where does the suspect claim to have been?"
+          required
+        ><%= suspect?.alibi ?? '' %></textarea>
+      </div>
+
+      <div class="admin-form-group">
+        <label for="motive">Possible Motive</label>
+
+        <textarea
+          id="motive"
+          name="motive"
+          rows="4"
+          placeholder="Why might this person be involved?"
+          required
+        ><%= suspect?.motive ?? '' %></textarea>
+      </div>
+
+      <div class="admin-suspect-actions">
+        <a
+          href="/admin/cases/<%= caseInfo.id %>"
+          class="admin-cancel-button"
+        >
+          Cancel
+        </a>
+
+        <button type="submit" class="admin-save-button">
+          <%= isEditing ? "Save Suspect Changes" : "Add Suspect" %>
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

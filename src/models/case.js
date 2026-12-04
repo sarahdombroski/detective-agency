@@ -94,7 +94,8 @@ export const updateCase = async (id, title, description, difficulty) => {
 
 export const deleteCase = async (id) => {
   const query = `
-    DELETE FROM cases 
+    UPDATE cases
+    SET status = 'archived'
     WHERE id = $1
   `;
   const result = await db.query(query, [id]);

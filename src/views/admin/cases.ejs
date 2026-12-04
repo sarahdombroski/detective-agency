@@ -1,0 +1,169 @@
+<!-- see cases (status), edit, delete, publish, -->
+<%- include('../partials/header') %>
+
+<main class="admin-cases-page">
+  <div class="admin-cases-container">
+
+    <!-- PAGE HEADER -->
+    <header class="admin-cases-header">
+      <div>
+        <span class="admin-label">
+          AGENCY DIRECTOR · CASE MANAGEMENT
+        </span>
+
+        <h1>All Case Files</h1>
+
+        <p>
+          Manage the agency's mysteries,
+          publication status, and case content.
+        </p>
+      </div>
+
+      <a href="/cases/form" class="admin-create-button">
+        + Create New Case
+      </a>
+    </header>
+
+    <!-- CASE STATISTICS -->
+    <div class="admin-case-stats">
+      <div class="admin-stat-card">
+        <span>TOTAL CASES</span>
+        <strong><%= cases.length %></strong>
+      </div>
+
+      <div class="admin-stat-card">
+        <span>PUBLISHED</span>
+        <strong>
+          <%= cases.filter(c => c.status === 'published').length %>
+        </strong>
+      </div>
+
+      <div class="admin-stat-card">
+        <span>DRAFTS</span>
+        <strong>
+          <%= cases.filter(c => c.status === 'draft').length %>
+        </strong>
+      </div>
+    </div>
+
+    <!-- CASE LIST -->
+    <section class="admin-cases-section">
+      <h2>Agency Case Files</h2>
+
+      <% if (cases.length === 0) { %>
+
+        <div class="admin-cases-empty">
+          <h3>No Cases Created Yet</h3>
+          <p>
+            Your agency doesn't have any mysteries on file.
+            Create your first case to get started!
+          </p>
+
+          <a href="/cases/form" class="admin-create-button">
+            Create First Case →
+          </a>
+        </div>
+
+      <% } else { %>
+
+        <div class="admin-table-wrapper">
+          <table class="admin-cases-table">
+            <thead>
+              <tr>
+                <th>Case File</th>
+                <th>Difficulty</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <% cases.forEach(caseItem => { %>
+                <tr>
+                  <td>
+                    <div class="admin-case-info">
+                      <span class="admin-case-id">
+                        CASE #<%= caseItem.id %>
+                      </span>
+
+                      <strong><%= caseItem.title %></strong>
+                    </div>
+                  </td>
+
+                  <td>
+                    <span class="admin-difficulty">
+                      <%= caseItem.difficulty %>
+                    </span>
+                  </td>
+
+                  <td>
+                    <span class="admin-case-status status-<%= caseItem.status %>">
+                      <%= caseItem.status %>
+                    </span>
+                  </td>
+
+                  <td>
+                    <div class="admin-case-actions">
+
+                      <!-- VIEW -->
+                      <a
+                        href="/cases/<%= caseItem.id %>"
+                        class="admin-action view-action"
+                      >
+                        Detective View
+                      </a>
+
+                      <!-- EDIT -->
+                      <a
+                        href="/admin/cases/<%= caseItem.id %>"
+                        class="admin-action edit-action"
+                      >
+                        Edit
+                      </a>
+
+                      <!-- PUBLISH -->
+                      <% if (caseItem.status === 'draft') { %>
+                        <form
+                          method="POST"
+                          action="/admin/cases/<%= caseItem.id %>/publish"
+                        >
+                          <button
+                            type="submit"
+                            class="admin-action publish-action"
+                          >
+                            Publish
+                          </button>
+                        </form>
+                      <% } %>
+
+                      <!-- DELETE -->
+                      <% if (caseItem.status !== 'archived') { %>
+                      <form
+                        method="POST"
+                        action="/admin/cases/<%= caseItem.id %>/delete"
+                        onsubmit="return confirm('Are you sure you want to delete this case?');"
+                      >
+                        <button
+                          type="submit"
+                          class="admin-action delete-action"
+                        >
+                          Delete
+                        </button>
+                      </form>
+                      <% } %>
+
+                    </div>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+
+      <% } %>
+    </section>
+
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

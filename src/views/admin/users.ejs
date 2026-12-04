@@ -1,0 +1,154 @@
+<!-- view users and change roles -->
+<%- include('../partials/header') %>
+
+<main class="admin-users-page">
+  <div class="admin-users-container">
+
+    <!-- PAGE HEADER -->
+    <header class="admin-users-header">
+      <div>
+        <span class="admin-users-label">
+          AGENCY DIRECTOR · PERSONNEL MANAGEMENT
+        </span>
+
+        <h1>Agency Personnel</h1>
+
+        <p>
+          Manage detective assignments and
+          agency permissions.
+        </p>
+      </div>
+    </header>
+
+    <!-- USER STATISTICS -->
+    <div class="admin-users-stats">
+      <div class="admin-user-stat">
+        <span>TOTAL USERS</span>
+        <strong><%= users.length %></strong>
+      </div>
+
+      <div class="admin-user-stat">
+        <span>SENIOR DETECTIVES</span>
+        <strong>
+          <%= users.filter(u => u.role === 'senior').length %>
+        </strong>
+      </div>
+
+      <div class="admin-user-stat">
+        <span>ROOKIE DETECTIVES</span>
+        <strong>
+          <%= users.filter(u => u.role === 'rookie').length %>
+        </strong>
+      </div>
+    </div>
+
+    <!-- PERSONNEL TABLE -->
+    <section class="admin-users-section">
+      <h2>Personnel Directory</h2>
+
+      <% if (users.length === 0) { %>
+
+        <div class="admin-users-empty">
+          <h3>No Personnel Found</h3>
+          <p>
+            No registered detectives are currently
+            in the agency database.
+          </p>
+        </div>
+
+      <% } else { %>
+
+        <div class="admin-users-table-wrapper">
+          <table class="admin-users-table">
+            <thead>
+              <tr>
+                <th>Detective</th>
+                <th>Current Role</th>
+                <th>Joined</th>
+                <th>Manage Role</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <% users.forEach(user => { %>
+                <tr>
+
+                  <!-- USER INFORMATION -->
+                  <td>
+                    <div class="admin-user-info">
+                      <strong><%= user.username %></strong>
+                      <span><%= user.email %></span>
+                    </div>
+                  </td>
+
+                  <!-- CURRENT ROLE -->
+                  <td>
+                    <span class="user-role role-<%= user.role %>">
+                      <%= user.role %>
+                    </span>
+                  </td>
+
+                  <!-- JOIN DATE -->
+                  <td class="user-join-date">
+                    <%= new Date(user.created_at)
+                        .toLocaleDateString() %>
+                  </td>
+
+                  <!-- ROLE MANAGEMENT -->
+                  <td>
+                    <% if (Number(user.id) === Number(currentUserId)) { %>
+
+                      <span class="current-user-label">
+                        Your Account
+                      </span>
+
+                    <% } else if (user.role !== "admin") { %>
+
+                      <form
+                        method="POST"
+                        action="/admin/users/<%= user.id %>/role"
+                        class="role-change-form"
+                      >
+                        <label
+                          for="role-<%= user.id %>"
+                          class="visually-hidden"
+                        >
+                          Role for <%= user.username %>
+                        </label>
+
+                        <select
+                          id="role-<%= user.id %>"
+                          name="role"
+                          required
+                        >
+                          <% ['rookie', 'senior', 'admin'].forEach(role => { %>
+                            <option
+                              value="<%= role %>"
+                              <%= user.role === role ? 'selected' : '' %>
+                            >
+                              <%= role.charAt(0).toUpperCase() + role.slice(1) %>
+                            </option>
+                          <% }); %>
+                        </select>
+
+                        <button type="submit">
+                          Save
+                        </button>
+                      </form>
+
+                    <% } %>
+                  </td>
+
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+
+      <% } %>
+    </section>
+
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
