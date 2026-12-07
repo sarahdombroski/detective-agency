@@ -162,7 +162,7 @@ export const reviewValidation = [
     .withMessage('Feedback must be less than 500 characters'),
 ]
 
-const loginValidation = [
+export const loginValidation = [
     body('email')
         .trim()
         .isEmail()
@@ -178,7 +178,7 @@ const loginValidation = [
         .withMessage('Password must be between 8 and 128 characters')
 ];
 
-const registrationValidation = [
+export const registrationValidation = [
     body('name')
         .trim()
         .isLength({ min: 2, max: 100 })
