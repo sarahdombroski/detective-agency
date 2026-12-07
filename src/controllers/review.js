@@ -5,32 +5,56 @@ import { getCaseAnswer } from "../models/case.js";
 
 const router = Router();
 
-const displayReviewListPage = async (req, res) => {
-  const reviews = await getPendingSubmissions();
-  res.render('reviews/list', {
-    title: 'Submissions to Review List',
-    reviews: reviews
-  });
+const displayReviewListPage = async (req, res, next) => {
+  try {
+    const reviews = await getPendingSubmissions();
+    res.render('reviews/list', {
+      title: 'Submissions to Review List',
+      reviews: reviews
+    });
+  } catch (error) {
+    next(error);
+  }
 }
 
-const displayReviewDetailsPage = async (req, res) => {
-  const reviewId = req.params.reviewId;
-  const submission = await getSubmissionById(reviewId);
-  if (!submission) return res.status(404).send("Submission not found");
-  const answer = await getCaseAnswer(submission.case_id);
-  res.render('reviews/details', {
-    title: 'Review Submission',
-    submission: submission,
-    caseAnswer: answer
-  });
+const displayReviewDetailsPage = async (req, res, next) => {
+  try {
+    const reviewId = req.params.reviewId;
+    const submission = await getSubmissionById(reviewId);
+    if (!submission) {
+      const err = new Error("Submission not found");
+      err.status = 404;
+      return next(err);
+    }
+
+    const answer = await getCaseAnswer(submission.case_id);
+    res.render('reviews/details', {
+      title: 'Review Submission',
+      submission: submission,
+      caseAnswer: answer
+    });
+  } catch (error) {
+    next(error);
+  }
 }
 
-const review = async (req, res) => {
-  const submissionId = req.params.reviewId;
-  const userId = req.session.user?.id;
-  const { decision, feedback } = req.body;
-  await reviewSubmission(submissionId, userId, decision, feedback);
-  res.redirect('/reviews');
+const review = async (req, res, next) => {
+  try {
+    const submissionId = req.params.reviewId;
+    const userId = req.session.user?.id;
+    const { decision, feedback } = req.body;
+    const result = await reviewSubmission(submissionId, userId, decision, feedback);
+
+    if (!result) {
+      const err = new Error("Submission is not available for review.");
+      err.status = 409;
+      return next(err);
+    }
+
+    res.redirect('/reviews');
+  } catch (error) {
+    next(error);
+  }
 }
 
 router.get('/', requireLogin, requireRole("senior"), displayReviewListPage);

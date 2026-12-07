@@ -8,45 +8,52 @@ import { createInvestigation } from '../models/investigation.js';
 
 const router = Router();
 
-const displayCaseListPage = async (req, res) => {
-  const sortBy = req.query.sort || 'difficulty';
-  const cases = await getAllPublishedCases(sortBy);
-  console.log(cases);
-  res.render('cases/list', { 
-    title: 'Case List',
-    cases: cases,
-    currentSort: sortBy
- });
+const displayCaseListPage = async (req, res, next) => {
+  try {
+    const sortBy = req.query.sort || 'difficulty';
+    const cases = await getAllPublishedCases(sortBy);
+    res.render('cases/list', {
+      title: 'Case List',
+      cases: cases,
+      currentSort: sortBy
+    });
+  } catch (error) {
+    next(error);
+  }
 };
 
-const displayCaseDetailPage = async (req, res) => {
-  const caseId = req.params.caseId;
-  const caseInfo = await getCaseById(caseId);
-  const evidence = await getEvidenceByCaseId(caseId);
-  const suspects = await getSuspectsByCaseId(caseId);
-  const comments = await getCommentsByCaseId(caseId);
+const displayCaseDetailPage = async (req, res, next) => {
+  try {
+    const caseId = req.params.caseId;
+    const caseInfo = await getCaseById(caseId);
+    const evidence = await getEvidenceByCaseId(caseId);
+    const suspects = await getSuspectsByCaseId(caseId);
+    const comments = await getCommentsByCaseId(caseId);
 
-  if (!caseInfo) {
-    const err = new Error(`Case ${caseId} not found.`);
-    err.status = 404;
-    return next(err);
+    if (!caseInfo) {
+      const err = new Error(`Case ${caseId} not found.`);
+      err.status = 404;
+      return next(err);
+    }
+
+    const canAccept = req.session.user?.role === "rookie" && caseInfo.status === "published";
+    const canViewStatus = req.session.user?.id === caseInfo.created_by;
+
+    res.render('cases/details', {
+      title: `${caseInfo.title}`,
+      caseInfo: caseInfo,
+      suspects: suspects,
+      evidence: evidence,
+      comments: comments,
+      canAcceptCase: canAccept,
+      canViewCaseStatus: canViewStatus
+    });
+  } catch (error) {
+    next(error);
   }
-
-  const canAccept = req.session.user?.role === "rookie" && caseInfo.status === "published" ;
-  const canViewStatus = req.session.user?.id === caseInfo.created_by;
-
-  res.render('cases/details', {
-    title: `${caseInfo.title}`,
-    caseInfo: caseInfo,
-    suspects: suspects, 
-    evidence: evidence,
-    comments: comments,
-    canAcceptCase: canAccept,
-    canViewCaseStatus: canViewStatus
-  });
 }
 
-const acceptCase = async (req, res) => {
+const acceptCase = async (req, res, next) => {
   const caseId = req.params.caseId;
   const userId = req.session.user.id;
   try {
@@ -58,18 +65,21 @@ const acceptCase = async (req, res) => {
       `/investigations/${investigation.id}/report-form`
     );
   } catch (error) {
-    console.error(error);
-    res.redirect(`/cases/${caseId}`);
+    next(error);
   }
 }
 
-const displayCaseCreationForm = async (req, res) => {
-  res.render('cases/form', {
-    title: "Create Case"
-  })
+const displayCaseCreationForm = async (req, res, next) => {
+  try {
+    res.render('cases/form', {
+      title: "Create Case"
+    });
+  } catch (error) {
+    next(error);
+  }
 }
 
-const createCaseAction = async (req, res) => {
+const createCaseAction = async (req, res, next) => {
   // TODO: Validation error handling
 
   const { title, description, difficulty, 
@@ -83,9 +93,8 @@ const createCaseAction = async (req, res) => {
     await createEvidence(newCase.id, evidenceTitle, evidenceDesc, evidenceType);
     await createSuspect(newCase.id, suspectName, suspectDescription, suspectAlibi, suspectMotive)
     res.redirect(`/cases/${newCase.id}`);
-  } catch (err) {
-    console.error(err);
-    res.redirect('/cases/form');
+  } catch (error) {
+    next(error);
   }
 }
 

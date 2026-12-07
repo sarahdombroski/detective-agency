@@ -7,154 +7,222 @@ import { createEvidence, deleteEvidence, getEvidenceByCaseId, getEvidenceById, u
 
 const router = Router();
 
-const displayCasesPage = async (req, res) => {
-  const cases = await getAllCases();
-  res.render('admin/cases', {
-    title: "All Cases",
-    cases: cases
-  });
-}
-
-const displayUsersPage = async (req, res) => {
-  const users = await getAllUsers();
-  res.render('admin/users', {
-      title: "All Detectives",
-      users: users,
-      currentUserId: req.session.user.id
+const displayCasesPage = async (req, res, next) => {
+  try {
+    const cases = await getAllCases();
+    res.render('admin/cases', {
+      title: "All Cases",
+      cases: cases
     });
+  } catch (error) {
+    next(error);
+  }
 }
 
-const displayCaseDetailsPage = async (req, res) => {
+const displayUsersPage = async (req, res, next) => {
+  try {
+    const users = await getAllUsers();
+    res.render('admin/users', {
+        title: "All Detectives",
+        users: users,
+        currentUserId: req.session.user.id
+      });
+  } catch (error) {
+    next(error);
+  }
+}
+
+const displayCaseDetailsPage = async (req, res, next) => {
   const caseId = req.params.caseId;
-  const caseInfo = await getCaseById(caseId);
-  const suspects = await getSuspectsByCaseId(caseId);
-  const evidence = await getEvidenceByCaseId(caseId);
-  res.render('admin/case-content', {
-    title: "Manage Case",
-    caseInfo: caseInfo,
-    suspects: suspects,
-    evidence: evidence
-  })
+  try {
+    const caseInfo = await getCaseById(caseId);
+    const suspects = await getSuspectsByCaseId(caseId);
+    const evidence = await getEvidenceByCaseId(caseId);
+    res.render('admin/case-content', {
+      title: "Manage Case",
+      caseInfo: caseInfo,
+      suspects: suspects,
+      evidence: evidence
+    })
+  } catch (error) {
+    next(error);
+  }
 }
 
-const publishCaseAction = async (req, res) => {
+const publishCaseAction = async (req, res, next) => {
   const caseId = req.params.caseId;
-  await publishCase(caseId);
-  res.redirect(`/cases/${caseId}`);
+  try {
+    await publishCase(caseId);
+    res.redirect(`/cases/${caseId}`);
+  } catch (error) {
+    next(error);
+  }
 }
 
-const deleteCaseAction = async (req, res) => {
+const deleteCaseAction = async (req, res, next) => {
   const caseId = req.params.caseId;
-  await deleteCase(caseId);
-  res.redirect('/admin/cases');
+  try {
+    await deleteCase(caseId);
+    res.redirect('/admin/cases');
+  } catch (error) {
+    next(error);
+  }
 }
 
-const saveCaseAction = async (req, res) => {
+const saveCaseAction = async (req, res, next) => {
   const caseId = req.params.caseId;
   const { title, description, difficulty, status } = req.body;
   // TODO: validation
-  await updateCase(caseId, title, description, difficulty);
-  res.redirect(`/admin/cases/${caseId}`);
+  try {
+    await updateCase(caseId, title, description, difficulty);
+    res.redirect(`/admin/cases/${caseId}`);
+  } catch (error) {
+    next(error);
+  }
 }
 
-const displayAddSuspectForm = async (req, res) => {
+const displayAddSuspectForm = async (req, res, next) => {
   const { caseId } = req.params;
-  const caseInfo = await getCaseById(caseId);
-  res.render("admin/suspect-form", {
-    title: "Add Suspect",
-    caseInfo: caseInfo,
-    suspect: null,
-    isEditing: false
-  })
+  try {
+    const caseInfo = await getCaseById(caseId);
+    res.render("admin/suspect-form", {
+      title: "Add Suspect",
+      caseInfo: caseInfo,
+      suspect: null,
+      isEditing: false
+    })
+  } catch (error) {
+    next(error);
+  }
 }
 
-const displayEditSuspectForm = async (req, res) => {
+const displayEditSuspectForm = async (req, res, next) => {
   const { caseId, suspectId } = req.params;
-  const caseInfo = await getCaseById(caseId);
-  const suspect = await getSuspectById(suspectId);
-  res.render("admin/suspect-form", {
-    title: "Add Suspect",
-    caseInfo: caseInfo,
-    suspect: suspect,
-    isEditing: true
-  })
+  try {
+    const caseInfo = await getCaseById(caseId);
+    const suspect = await getSuspectById(suspectId);
+    res.render("admin/suspect-form", {
+      title: "Add Suspect",
+      caseInfo: caseInfo,
+      suspect: suspect,
+      isEditing: true
+    })
+  } catch (error) {
+    next(error);
+  }
 }
 
-const addSuspect = async (req, res) => {
+const addSuspect = async (req, res, next) => {
   const { caseId } = req.params;
   const { name, description, alibi, motive } = req.body;
   // TODO: validation
-  const caseInfo = await getCaseById(caseId);
-  await createSuspect(caseId, name, description, alibi, motive);
-  return res.redirect(`/admin/cases/${caseId}`);
+  try {
+    const caseInfo = await getCaseById(caseId);
+    await createSuspect(caseId, name, description, alibi, motive);
+    return res.redirect(`/admin/cases/${caseId}`);
+  } catch (error) {
+    next(error);
+  }
 }
 
-const saveSuspect = async (req, res) => {
+const saveSuspect = async (req, res, next) => {
   const { caseId, suspectId } = req.params;
   const { name, description, alibi, motive } = req.body;
   // TODO: validation
-  await updateSuspect(suspectId, name, description, alibi, motive);
-  return res.redirect(`/admin/cases/${caseId}`);
+  try {
+    await updateSuspect(suspectId, name, description, alibi, motive);
+    return res.redirect(`/admin/cases/${caseId}`);
+  } catch (error) {
+    next(error);
+  }
 }
 
-const removeSuspect = async (req, res) => {
+const removeSuspect = async (req, res, next) => {
   const { caseId, suspectId } = req.params;
-  await deleteSuspect(suspectId);
-  return res.redirect(`/admin/cases/${caseId}`);
+  try {
+    await deleteSuspect(suspectId);
+    return res.redirect(`/admin/cases/${caseId}`);
+  } catch (error) {
+    next(error);
+  }
 }
 
-const displayAddEvidenceForm = async (req, res) => {
+const displayAddEvidenceForm = async (req, res, next) => {
   const { caseId } = req.params;
-  const caseInfo = await getCaseById(caseId);
-  res.render("admin/evidence-form", {
-    title: "Add Evidence",
-    caseInfo: caseInfo,
-    evidenceItem: null,
-    isEditing: false
-  })
+  try {
+    const caseInfo = await getCaseById(caseId);
+    res.render("admin/evidence-form", {
+      title: "Add Evidence",
+      caseInfo: caseInfo,
+      evidenceItem: null,
+      isEditing: false
+    })
+  } catch (error) {
+    next(error);
+  }
 }
 
-const displayEditEvidenceForm = async (req, res) => {
+const displayEditEvidenceForm = async (req, res, next) => {
   const { caseId, evidenceId } = req.params;
-  const caseInfo = await getCaseById(caseId);
-  const evidenceItem = await getEvidenceById(evidenceId);
-  res.render("admin/evidence-form", {
-    title: "Edit Evidence",
-    caseInfo: caseInfo,
-    evidenceItem: evidenceItem,
-    isEditing: true
-  })
+  try {
+    const caseInfo = await getCaseById(caseId);
+    const evidenceItem = await getEvidenceById(evidenceId);
+    res.render("admin/evidence-form", {
+      title: "Edit Evidence",
+      caseInfo: caseInfo,
+      evidenceItem: evidenceItem,
+      isEditing: true
+    })
+  } catch (error) {
+    next(error);
+  }
 }
 
-const addEvidence = async (req, res) => {
+const addEvidence = async (req, res, next) => {
   const { caseId } = req.params;
   const { title, description, evidenceType } = req.body;
-  const caseInfo = await getCaseById(caseId);
-  await createEvidence(caseId, title, description, evidenceType);
-  return res.redirect(`/admin/cases/${caseId}`);
+  try {
+    const caseInfo = await getCaseById(caseId);
+    await createEvidence(caseId, title, description, evidenceType);
+    return res.redirect(`/admin/cases/${caseId}`);
+  } catch (error) {
+    next(error);
+  }
 }
 
-const saveEvidence = async (req, res) => {
+const saveEvidence = async (req, res, next) => {
   const { caseId, evidenceId } = req.params;
   const { title, description, evidenceType } = req.body;
-  await updateEvidence(evidenceId, title, description, evidenceType);
-  return res.redirect(`/admin/cases/${caseId}`);
+  try {
+    await updateEvidence(evidenceId, title, description, evidenceType);
+    return res.redirect(`/admin/cases/${caseId}`);
+  } catch (error) {
+    next(error);
+  }
 }
 
-const removeEvidence = async (req, res) => {
+const removeEvidence = async (req, res, next) => {
   const { caseId, evidenceId } = req.params;
-  await deleteEvidence(evidenceId);
-  return res.redirect(`/admin/cases/${caseId}`);
+  try {
+    await deleteEvidence(evidenceId);
+    return res.redirect(`/admin/cases/${caseId}`);
+  } catch (error) {
+    next(error);
+  }
 }
 
-const changeUserRole = async (req, res) => {
+const changeUserRole = async (req, res, next) => {
   const userId = req.params.userId;
   const { role } = req.body;
   const currentUserId = req.session.user.id;
 
   if (userId === currentUserId) return res.status(403).send("You cannot change your own role.");
-  await updateUserRole(userId, role);
-  return res.redirect("/admin/users");
+  try {
+    await updateUserRole(userId, role);
+    return res.redirect("/admin/users");
+  } catch (error) {
+    next(error);
+  }
 }
 
 router.get('/cases', requireLogin, requireRole("admin"), displayCasesPage);

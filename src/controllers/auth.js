@@ -20,14 +20,18 @@ const loginValidation = (req, res, next) => {
 // Registration controllers
 
 // display registration page
-const showRegistrationPage = (req, res) => {
-  res.render('auth/registration', {
-    title: 'Registration Page'
-  });
+const showRegistrationPage = (req, res, next) => {
+  try {
+    res.render('auth/registration', {
+      title: 'Registration Page'
+    });
+  } catch (error) {
+    next(error);
+  }
 }
 
 // register user function
-const processRegistration = async (req, res) => {
+const processRegistration = async (req, res, next) => {
   const { name, email, password } = req.body;
 
   try {
@@ -41,38 +45,40 @@ const processRegistration = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
     await saveUser(name, email, hashedPassword);
     console.log('User registered successfully');
-    req.session.user = user;
-    return res.redirect('/dashboard');
+    return res.redirect('/login');
   } catch (error) {
-    console.error('Error registering user:', error);
-    res.redirect('/register');
+    next(error);
   }
 };
 
 // Edit controllers
-const showEditAccountForm = async (req, res) => {
+const showEditAccountForm = async (req, res, next) => {
   const targetUserId = parseInt(req.params.id);
   const currentUser = req.session.user;
 
-  const targetUser = await getUserById(targetUserId);
-  if (!targetUser) {
-    console.error('User not found.');
-    return res.redirect('/register/list');
-  }
+  try {
+    const targetUser = await getUserById(targetUserId);
+    if (!targetUser) {
+      console.error('User not found.');
+      return res.redirect('/register/list');
+    }
 
-  const canEdit = currentUser.id === targetUserId || currentUser.roleName === 'admin';
-  if (!canEdit) {
-    console.error('You do not have permission to edit this account.');
-    return res.redirect('/register/list');
-  }
+    const canEdit = currentUser.id === targetUserId || currentUser.roleName === 'admin';
+    if (!canEdit) {
+      console.error('You do not have permission to edit this account.');
+      return res.redirect('/register/list');
+    }
 
-  res.render('forms/registration/edit', {
-    title: 'Edit Account',
-    user: targetUser
-  });
+    res.render('forms/registration/edit', {
+      title: 'Edit Account',
+      user: targetUser
+    });
+  } catch (error) {
+    next(error);
+  }
 };
 
-const processEditAccount = async (req, res) => {
+const processEditAccount = async (req, res, next) => {
   const errors = validationResult(req);
 
   if (!errors.isEmpty()) {
@@ -117,21 +123,24 @@ const processEditAccount = async (req, res) => {
     console.log('Account updated successfully.');
     res.redirect('/register/list');
   } catch (error) {
-    console.error('Error updating account:', error);
-    res.redirect(`/register/${targetUserId}/edit`);
+    next(error);
   }
 };
 
 // Login controllers
 
 // display page
-const showLoginPage = (req, res) => {
-  res.render('auth/login', {
-    title: 'Login Page'
-  })
+const showLoginPage = (req, res, next) => {
+  try {
+    res.render('auth/login', {
+      title: 'Login Page'
+    });
+  } catch (error) {
+    next(error);
+  }
 }
 
-const processLogin = async (req, res) => {
+const processLogin = async (req, res, next) => {
   const { email, password } = req.body;
 
   try {
@@ -150,44 +159,47 @@ const processLogin = async (req, res) => {
     req.session.user = user;
     return res.redirect('/dashboard');
   } catch (error) {
-    console.error('Error with processing login', error);
-    return res.redirect('/login');
+    next(error);
   }
 };
 
-export const processLogout = (req, res) => {
-  if (!req.session) {
-    return res.redirect('/');
-  }
-  req.session.destroy((err) => {
-    if (err) {
-        console.error('Error destroying session:', err);
-        res.clearCookie('connect.sid');
-        return res.redirect('/');
+export const processLogout = (req, res, next) => {
+  try {
+    if (!req.session) {
+      return res.redirect('/');
     }
-    res.clearCookie('connect.sid');
-    res.redirect('/');
-  });
+    req.session.destroy((error) => {
+      if (error) return next(error);
+      res.clearCookie('connect.sid');
+      return res.redirect('/');
+    });
+  } catch (error) {
+    next(error);
+  }
 };
 
-export const showDashboard = (req, res) => {
-  const user = req.session.user;
-  const sessionData = req.session;
+export const showDashboard = (req, res, next) => {
+  try {
+    const user = req.session.user;
+    const sessionData = req.session;
 
-  if (user && user.password) {
-      console.error('Security error: password found in user object');
-      delete user.password;
-  }
-  if (sessionData.user && sessionData.user.password) {
-      console.error('Security error: password found in sessionData.user');
-      delete sessionData.user.password;
-  }
+    if (user && user.password) {
+        console.error('Security error: password found in user object');
+        delete user.password;
+    }
+    if (sessionData.user && sessionData.user.password) {
+        console.error('Security error: password found in sessionData.user');
+        delete sessionData.user.password;
+    }
 
-  res.render('dashboard', {
-    title: 'Dashboard',
-    user,
-    sessionData
-  });
+    res.render('dashboard', {
+      title: 'Dashboard',
+      user,
+      sessionData
+    });
+  } catch (error) {
+    next(error);
+  }
 };
 
 // Router get/posts
