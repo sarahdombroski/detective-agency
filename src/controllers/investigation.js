@@ -74,6 +74,8 @@ const submitTheory = async (req, res, next) => {
     const investigation = await getInvestigationById(investigationId);
     const { suspectId, theory, reasoning } = req.body;
 
+    // TODO: validation
+
     if (!investigation) {
       const err = new Error(`Investigation ${investigationId} not found.`);
       err.status = 404;

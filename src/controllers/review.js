@@ -43,6 +43,7 @@ const review = async (req, res, next) => {
     const submissionId = req.params.reviewId;
     const userId = req.session.user?.id;
     const { decision, feedback } = req.body;
+    // TODO: validation
     const result = await reviewSubmission(submissionId, userId, decision, feedback);
 
     if (!result) {

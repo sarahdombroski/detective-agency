@@ -181,6 +181,7 @@ const displayEditEvidenceForm = async (req, res, next) => {
 const addEvidence = async (req, res, next) => {
   const { caseId } = req.params;
   const { title, description, evidenceType } = req.body;
+  //TODO validation
   try {
     const caseInfo = await getCaseById(caseId);
     await createEvidence(caseId, title, description, evidenceType);
@@ -193,6 +194,7 @@ const addEvidence = async (req, res, next) => {
 const saveEvidence = async (req, res, next) => {
   const { caseId, evidenceId } = req.params;
   const { title, description, evidenceType } = req.body;
+  // TODO: validation
   try {
     await updateEvidence(evidenceId, title, description, evidenceType);
     return res.redirect(`/admin/cases/${caseId}`);
