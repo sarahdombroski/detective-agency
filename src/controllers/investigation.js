@@ -5,6 +5,7 @@ import { createSubmission, getSubmissionsByInvestigationId } from "../models/sub
 import { getSuspectsByCaseId } from "../models/suspect.js";
 import { requireLogin, requireRole } from "../middleware/auth.js";
 import { getHistoryByInvestigationId } from "../models/statusHistory.js";
+import { theoryValidation } from "../middleware/validate.js";
 
 const router = Router();
 
@@ -69,6 +70,13 @@ const displayInvestigationForm = async (req, res, next) => {
 }
 
 const submitTheory = async (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+      errors.array().forEach(error => {
+          console.error(error.msg);
+      });
+      return res.redirect('/investigations');
+  }
   try {
     const investigationId = req.params.investigationId;
     const investigation = await getInvestigationById(investigationId);
@@ -96,6 +104,6 @@ const submitTheory = async (req, res, next) => {
 router.get('/', displayInvestigationListPage);
 router.get('/:investigationId', displayInvestigationDetailPage)
 router.get('/:investigationId/report-form', requireLogin, requireRole("rookie"), displayInvestigationForm);
-router.post('/:investigationId/report-form', requireLogin, requireRole("rookie"), submitTheory);
+router.post('/:investigationId/report-form', requireLogin, requireRole("rookie"), theoryValidation, submitTheory);
 
 export default router;

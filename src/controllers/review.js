@@ -2,6 +2,7 @@ import { Router } from "express";
 import { requireLogin, requireRole } from "../middleware/auth.js";
 import { getPendingSubmissions, getSubmissionById, reviewSubmission } from "../models/submission.js";
 import { getCaseAnswer } from "../models/case.js";
+import { reviewValidation } from "../middleware/validate.js";
 
 const router = Router();
 
@@ -39,11 +40,17 @@ const displayReviewDetailsPage = async (req, res, next) => {
 }
 
 const review = async (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    errors.array().forEach(error => {
+        console.error(error.msg);
+    });
+    return res.redirect('/reviews');
+  }
   try {
     const submissionId = req.params.reviewId;
     const userId = req.session.user?.id;
     const { decision, feedback } = req.body;
-    // TODO: validation
     const result = await reviewSubmission(submissionId, userId, decision, feedback);
 
     if (!result) {
@@ -60,6 +67,6 @@ const review = async (req, res, next) => {
 
 router.get('/', requireLogin, requireRole("senior"), displayReviewListPage);
 router.get('/:reviewId', requireLogin, requireRole("senior"), displayReviewDetailsPage);
-router.post('/:reviewId/submit', requireLogin, requireRole("senior"), review)
+router.post('/:reviewId/submit', requireLogin, requireRole("senior"), reviewValidation, review)
 
 export default router;

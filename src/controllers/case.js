@@ -5,6 +5,7 @@ import { createSuspect, getSuspectsByCaseId } from '../models/suspect.js';
 import { getCommentsByCaseId } from '../models/comment.js';
 import { requireLogin, requireRole } from '../middleware/auth.js';
 import { createInvestigation } from '../models/investigation.js';
+import { createCaseValidation } from '../middleware/validate.js';
 
 const router = Router();
 
@@ -80,7 +81,13 @@ const displayCaseCreationForm = async (req, res, next) => {
 }
 
 const createCaseAction = async (req, res, next) => {
-  // TODO: Validation error handling
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+      errors.array().forEach(error => {
+          console.error(error.msg);
+      });
+      return res.redirect('/cases');
+  }
 
   const { title, description, difficulty, 
     evidenceTitle, evidenceDesc, evidenceType,
@@ -101,7 +108,7 @@ const createCaseAction = async (req, res, next) => {
 router.get('/', displayCaseListPage);
 
 router.get('/form', requireLogin, requireRole("admin"), displayCaseCreationForm);
-router.post('/create', requireLogin, requireRole("admin"), createCaseAction);
+router.post('/create', requireLogin, requireRole("admin"), createCaseValidation, createCaseAction);
 
 router.get('/:caseId', displayCaseDetailPage);
 router.post('/:caseId/accept', requireLogin, requireRole("rookie"), acceptCase);

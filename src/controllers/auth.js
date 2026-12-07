@@ -2,20 +2,9 @@ import { Router } from "express";
 import bcrypt from 'bcryptjs';
 import { emailExists, saveUser, getAllUsers, getUserById, updateUser } from '../models/auth/register.js';
 import { findUserByEmail, verifyPassword } from '../models/auth/login.js';
-// TODO import validation models
+import { registrationValidation, loginValidation } from "../middleware/validate.js";
 
 const router = Router();
-
-const registrationValidation = (req, res, next) => {
-  const { name, email, password } = req.body;
-  if (!name || !email || !password) return res.redirect('/register');
-  next();
-};
-
-const loginValidation = (req, res, next) => {
-  if (!req.body.email || !req.body.password) return res.redirect('/login');
-  next();
-};
 
 // Registration controllers
 
@@ -32,6 +21,14 @@ const showRegistrationPage = (req, res, next) => {
 
 // register user function
 const processRegistration = async (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+      errors.array().forEach(error => {
+          console.error(error.msg);
+      });
+      return res.redirect('/register');
+  }
+  
   const { name, email, password } = req.body;
 
   try {
@@ -141,6 +138,14 @@ const showLoginPage = (req, res, next) => {
 }
 
 const processLogin = async (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+      errors.array().forEach(error => {
+          console.error(error.msg);
+      });
+      return res.redirect('/login');
+  }
+  
   const { email, password } = req.body;
 
   try {

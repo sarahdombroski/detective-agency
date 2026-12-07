@@ -4,6 +4,7 @@ import { deleteCase, getAllCases, getCaseById, publishCase, updateCase } from ".
 import { getAllUsers, updateUserRole } from "../models/user.js";
 import { createSuspect, getSuspectById, getSuspectsByCaseId, updateSuspect, deleteSuspect } from "../models/suspect.js";
 import { createEvidence, deleteEvidence, getEvidenceByCaseId, getEvidenceById, updateEvidence } from "../models/evidence.js";
+import { evidenceValidation, suspectValidation, updateCaseValidation } from "../middleware/validate.js";
 
 const router = Router();
 
@@ -70,9 +71,17 @@ const deleteCaseAction = async (req, res, next) => {
 }
 
 const saveCaseAction = async (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+      errors.array().forEach(error => {
+          console.error(error.msg);
+      });
+      return res.redirect('/admin/cases');
+  }
+
   const caseId = req.params.caseId;
   const { title, description, difficulty, status } = req.body;
-  // TODO: validation
+
   try {
     await updateCase(caseId, title, description, difficulty);
     res.redirect(`/admin/cases/${caseId}`);
@@ -113,9 +122,17 @@ const displayEditSuspectForm = async (req, res, next) => {
 }
 
 const addSuspect = async (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+      errors.array().forEach(error => {
+          console.error(error.msg);
+      });
+      return res.redirect('/admin/cases');
+  }
+  
   const { caseId } = req.params;
   const { name, description, alibi, motive } = req.body;
-  // TODO: validation
+
   try {
     const caseInfo = await getCaseById(caseId);
     await createSuspect(caseId, name, description, alibi, motive);
@@ -126,9 +143,17 @@ const addSuspect = async (req, res, next) => {
 }
 
 const saveSuspect = async (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+      errors.array().forEach(error => {
+          console.error(error.msg);
+      });
+      return res.redirect('/admin/cases');
+  }
+  
   const { caseId, suspectId } = req.params;
   const { name, description, alibi, motive } = req.body;
-  // TODO: validation
+
   try {
     await updateSuspect(suspectId, name, description, alibi, motive);
     return res.redirect(`/admin/cases/${caseId}`);
@@ -179,9 +204,17 @@ const displayEditEvidenceForm = async (req, res, next) => {
 }
 
 const addEvidence = async (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+      errors.array().forEach(error => {
+          console.error(error.msg);
+      });
+      return res.redirect('/admin/cases');
+  }
+
   const { caseId } = req.params;
   const { title, description, evidenceType } = req.body;
-  //TODO validation
+
   try {
     const caseInfo = await getCaseById(caseId);
     await createEvidence(caseId, title, description, evidenceType);
@@ -192,9 +225,16 @@ const addEvidence = async (req, res, next) => {
 }
 
 const saveEvidence = async (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+      errors.array().forEach(error => {
+          console.error(error.msg);
+      });
+      return res.redirect('/admin/cases');
+  }
   const { caseId, evidenceId } = req.params;
   const { title, description, evidenceType } = req.body;
-  // TODO: validation
+
   try {
     await updateEvidence(evidenceId, title, description, evidenceType);
     return res.redirect(`/admin/cases/${caseId}`);
@@ -239,16 +279,16 @@ router.get('/cases/:caseId/evidence/:evidenceId/edit', requireLogin, requireRole
 
 router.post("/users/:userId/role", requireLogin, requireRole("admin"), changeUserRole)
 
-router.post('/cases/:caseId/save', requireLogin, requireRole("admin"), saveCaseAction);
+router.post('/cases/:caseId/save', requireLogin, requireRole("admin"), updateCaseValidation, saveCaseAction);
 router.post('/cases/:caseId/publish', requireLogin, requireRole("admin"), publishCaseAction);
 router.post('/cases/:caseId/delete', requireLogin, requireRole("admin"), deleteCaseAction);
 
-router.post('/cases/:caseId/suspects/new', requireLogin, requireRole("admin"), addSuspect);
-router.post('/cases/:caseId/suspects/:suspectId/edit', requireLogin, requireRole("admin"), saveSuspect);
+router.post('/cases/:caseId/suspects/new', requireLogin, requireRole("admin"), suspectValidation, addSuspect);
+router.post('/cases/:caseId/suspects/:suspectId/edit', requireLogin, requireRole("admin"), suspectValidation, saveSuspect);
 router.post('/cases/:caseId/suspects/:suspectId/delete', requireLogin, requireRole("admin"), removeSuspect);
 
-router.post('/cases/:caseId/evidence/new', requireLogin, requireRole("admin"), addEvidence);
-router.post('/cases/:caseId/evidence/:evidenceId/edit', requireLogin, requireRole("admin"), saveEvidence);
+router.post('/cases/:caseId/evidence/new', requireLogin, requireRole("admin"), evidenceValidation, addEvidence);
+router.post('/cases/:caseId/evidence/:evidenceId/edit', requireLogin, requireRole("admin"), evidenceValidation, saveEvidence);
 router.post('/cases/:caseId/evidence/:evidenceId/delete', requireLogin, requireRole("admin"), removeEvidence);
 
 export default router;
