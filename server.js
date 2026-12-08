@@ -18,6 +18,9 @@ const PORT = Number(process.env.PORT) || 3000;
 // Setup Express Server
 const app = express();
 const pgSession = connectPgSimple(session);
+if (NODE_ENV === 'production') {
+    app.set('trust proxy', 1);
+}
 
 // Configure session middleware
 app.use(session({
@@ -32,13 +35,12 @@ app.use(session({
     resave: false,
     saveUninitialized: false,
     cookie: {
-        secure: NODE_ENV.includes('dev') !== true,
+        secure: NODE_ENV === 'production',
         httpOnly: true,
-        maxAge: 24 * 60 * 60 * 1000
+        sameSite: 'lax',
+        maxAge: 24 * 60 * 60 * 1000,
     }
 }));
-
-startSessionCleanup();
 
 // configure express
 app.use(express.static(path.join(__dirname, 'public')));
@@ -78,8 +80,30 @@ if (NODE_ENV.includes('dev')) {
 }
 
 // Start server
-app.listen(PORT, async () => {
-  await setupDatabase();
-  await testConnection();
-    console.log(`Server is running on http://127.0.0.1:${PORT}`);
-});
+async function startServer() {
+    try {
+        console.log('Starting application...');
+        console.log(`Environment: ${NODE_ENV}`);
+        console.log(`Port: ${PORT}`);
+
+        console.log('Testing database connection...');
+        await testConnection();
+        console.log('Database connection successful.');
+
+        console.log('Setting up database...');
+        await setupDatabase();
+        console.log('Database setup complete.');
+
+        app.listen(PORT, '0.0.0.0', () => {
+            console.log(`Server is running on http://127.0.0.1:${PORT}`);
+
+            startSessionCleanup();
+        });
+
+    } catch (error) {
+        console.error('Failed to start application:', error);
+        process.exit(1);
+    }
+}
+
+startServer();
