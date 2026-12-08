@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { validationResult } from 'express-validator';
 import { requireLogin, requireRole } from "../middleware/auth.js";
 import { getPendingSubmissions, getSubmissionById, reviewSubmission } from "../models/submission.js";
 import { getCaseAnswer } from "../models/case.js";

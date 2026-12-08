@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { validationResult } from 'express-validator';
 import { requireLogin, requireRole } from "../middleware/auth.js";
 import { deleteCase, getAllCases, getCaseById, publishCase, updateCase } from "../models/case.js";
 import { getAllUsers, updateUserRole } from "../models/user.js";

@@ -1,5 +1,6 @@
 import { Router } from "express";
 import bcrypt from 'bcryptjs';
+import { validationResult } from 'express-validator';
 import { emailExists, saveUser, getAllUsers, getUserById, updateUser } from '../models/auth/register.js';
 import { findUserByEmail, verifyPassword } from '../models/auth/login.js';
 import { registrationValidation, loginValidation } from "../middleware/validate.js";

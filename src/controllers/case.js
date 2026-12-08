@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { validationResult } from 'express-validator';
 import { createCase, getAllPublishedCases, getCaseById } from '../models/case.js';
 import { createEvidence, getEvidenceByCaseId } from '../models/evidence.js';
 import { createSuspect, getSuspectsByCaseId } from '../models/suspect.js';

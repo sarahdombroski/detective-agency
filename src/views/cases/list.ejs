@@ -31,8 +31,10 @@
     <% }); %>
   </div>
 
+  <% if (role === 'admin') { %>
   <a href="/cases/form" class="case-button">
     Create Case →
   </a>
+  <% } %>
 </main>
 <%- include('../partials/footer') %>
